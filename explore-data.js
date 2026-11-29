@@ -638,5 +638,16 @@
     "sourceLabel": "Building resource: Python graphlib and topological sorting",
     "sourceUrl": "https://docs.python.org/3/library/graphlib.html",
     "status": "Idea"
+  },
+  {
+    "id": "explore-59",
+    "title": "Fair-Share Scoreboard",
+    "category": "AI & Agents",
+    "description": "Give two pretend clue helpers different numbers of easy and tricky puzzles. Compare their overall scores with scores that weight both puzzle types equally. Show the counts beside the rates and check whether the winner changes before recommending a helper.",
+    "difficulty": "Intermediate",
+    "buildTime": "A weekend",
+    "sourceLabel": "Building resource: Python arithmetic mean",
+    "sourceUrl": "https://docs.python.org/3/library/statistics.html#statistics.mean",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);

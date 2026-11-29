@@ -302,3 +302,9 @@ Previous and Next move focus to the result count so you can continue through the
 ### Mirror Maze caption check
 
 Fair Test Studio’s `#mirror-check` section compares four synthetic caption styles on one original/mirror/crop trio. It separates direction accuracy, flip consistency, preservation of exit count and color, and abstention when a crop hides the necessary reference. A wrong-way flip can pass consistency while failing both accuracy checks. The widget scores structured claims only and never calls a model. Run `node test-mirror-check.js` for scoring and control checks. Clockless Clue Sorter is a distinct Explore **idea**, not a built application.
+
+### Explore surprise without losing filters
+
+Surprise me now jumps to a matching card and focuses its heading without replacing the search text or clearing filters. When more than one concept matches, consecutive picks differ. The last pick stays in memory for this page only; favorites and notebook data are unchanged. Run `node test-explore.js` for filter retention, destination page, focus and repeat handling.
+
+Fair-Share Scoreboard is a new Explore idea about comparing pooled versus equally weighted scores for fictional clue helpers. It is a proposal, not a deployed scoring app.

@@ -55,3 +55,5 @@ aside{color:#def3e9;padding:12px 0}.tuning{font-size:9px;margin:8px 0}.dial{widt
 
 /* Explore moves focus to the results summary after explicit pagination. */
 #explore-count:focus{outline:2px solid #6443a6;outline-offset:4px;}
+
+.spark-featured:focus{outline:2px solid currentColor;outline-offset:3px;border-radius:2px;scroll-margin-block:1rem}
