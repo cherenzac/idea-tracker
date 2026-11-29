@@ -30,6 +30,7 @@
    <p><a href="#snapshot-worked-example">November 26 worked example: a late order changes the answer key</a></p>
    <p><a href="#index-break-even">November 27 worked example: when a faster lookup costs more</a></p>
    <p><a href="#fixed-recall-example">November 28 worked example: compare query settings at equal recall</a></p>
+   <p><a href="#rubric-change-example">November 29 worked example: isolate a model change from a rubric change</a></p>
    <noscript><p class="notice">Enable JavaScript to browse the insight archive. You can also <a href="https://github.com/cherenzac/idea-tracker/blob/main/daily-insights/insights.js">read the published entries on GitHub</a>.</p></noscript>
   </section>
   <section class="editorial-note" id="ema-worked-example" aria-labelledby="ema-example-heading">
@@ -84,9 +85,20 @@
    <p>These are invented measurements, not an HNSW benchmark. Check recall on important query slices, index size, and separate build cost. The p95 difference is a latency result, not a per-query compute saving. Neighbor recall does not measure whether the final answer is correct or whether the user can access the source.</p>
    <p><a href="#insight-2026-11-28-compare-indexes-at-the-same-recall">Back to the November 28 insight</a></p>
   </section>
+  <section class="editorial-note" id="rubric-change-example" aria-labelledby="rubric-change-heading">
+   <h2 id="rubric-change-heading">Worked example: the score rose, but so did the baseline</h2>
+   <p>Take 100 fictional held-out cases. For each rubric, apply the same grader setup to both models on the same inputs. Keep the outputs fixed during rescoring.</p>
+   <ul>
+    <li><strong>Old rubric:</strong> baseline passes 80/100; candidate passes 82/100. Candidate gain: 2 percentage points.</li>
+    <li><strong>New rubric:</strong> baseline passes 86/100; candidate passes 88/100. Candidate gain: 2 percentage points.</li>
+   </ul>
+   <p>Comparing 88 with 80 would credit the candidate with an eight-point improvement. In this example, six of those points come from changing how the same outputs are scored. If the within-rubric gains disagree, report both instead of adding them or averaging across definitions. For a real decision, inspect paired wins and losses, quantify uncertainty, and review severe misses independently of the overall pass rate.</p>
+   <p><a href="https://github.com/SpringCare/VERA-MH/releases/tag/v2.0.4">VERA-MH v2.0.4</a> rejects pooling if rubric dimension columns differ. Matching columns alone do not guarantee comparable scores: record the case set, rubric, grader and model versions. The numbers above are illustrative, not VERA-MH results or a recommendation to ignore changes in what a rubric measures.</p>
+   <p><a href="#insight-2026-11-29-freeze-the-rubric-before-comparing">Back to the November 29 insight</a></p>
+  </section>
   <footer class="editorial-note"><p><strong>A small editorial notebook.</strong> Short, dated notes about building AI systems. Original thoughts are labeled; public-source inspiration includes a direct source link. These are design perspectives, not claims that a feature has been built.</p><p>No account, tracking or uploads. This page does not read private conversations, connect to X or update itself. New entries appear when a site update is published.</p><a href="../#project=ideas">Back to IdeaVision ↗</a></footer>
  </main>
- <script src="insights.js?v=20261128"></script>
+ <script src="insights.js?v=20261129"></script>
  <script src="insights-app.js?v=20261124"></script>
 </body>
 </html>

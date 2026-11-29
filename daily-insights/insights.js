@@ -243,6 +243,15 @@
     summary: 'Before rebuilding a vector index, tune the graph you already have. Freeze a set of exact neighbors, set a recall floor, and find each graph’s fastest query setting above that floor. A faster setting that misses the floor is not a valid baseline. Compare build cost only after making that quality constraint explicit.',
     topics: ['RAG', 'Agent harnesses'],
     kind: 'original'
+  },
+  {
+    id: '2026-11-29-freeze-the-rubric-before-comparing',
+    date: '2026-11-29',
+    title: 'Freeze the rubric before comparing models',
+    summary: 'If a model and its grading rubric change together, a higher score does not identify the cause. Grade both models under both rubrics on the same held-out cases, then report the two within-rubric gains and review high-severity misses separately.',
+    topics: ['AI', 'Agent harnesses', 'Agent governance'],
+    kind: 'source',
+    source: {name: 'SpringCare VERA-MH v2.0.4: rubric checks when pooling', url: 'https://github.com/SpringCare/VERA-MH/releases/tag/v2.0.4'}
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;

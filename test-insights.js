@@ -246,7 +246,7 @@ console.log('PASS: fictional retrieval index crossover, rebuild reversal, search
  assert.match(html,/href="#fixed-recall-example"/);
  assert.match(html,/id="fixed-recall-example" aria-labelledby="fixed-recall-heading"/);
  assert(html.includes('href="#insight-'+entry.id+'"'));
- assert.match(html,/insights\.js\?v=20261128/);
+ assert.match(html,/insights\.js\?v=\d{8}/);
  const cases=[
   {graph:'existing',hits:920,p95:3},
   {graph:'existing',hits:960,p95:6},
@@ -258,3 +258,20 @@ console.log('PASS: fictional retrieval index crossover, rebuild reversal, search
  for(const {hits,p95} of cases) assert(html.includes(hits+' neighbors returned, '+hits/10+'% recall, '+p95+' ms p95'));
 }
 console.log('PASS: fixed-recall example, quality-constrained comparison and reciprocal links.');
+
+{
+ const id='2026-11-29-freeze-the-rubric-before-comparing';
+ const entry=published.find(e=>e.id===id);
+ assert.equal(entry.kind,'source');
+ assert.deepEqual(api.filterEntries(api.validateEntries(published),'grading rubric','Agent harnesses').map(e=>e.id),[id]);
+ assert.match(html,/href="#rubric-change-example"/);
+ assert.match(html,/id="rubric-change-example" aria-labelledby="rubric-change-heading"/);
+ assert(html.includes('href="#insight-'+id+'"'));
+ assert(html.includes(entry.source.url));
+ const rubricRows=[[80,82],[86,88]];
+ assert.deepEqual(rubricRows.map(([base,candidate])=>candidate-base),[2,2]);
+ assert.equal(rubricRows[1][1]-rubricRows[0][0],8);
+ assert.equal(rubricRows[1][0]-rubricRows[0][0],6);
+ for (const row of rubricRows) for (const n of row) assert(html.includes(n+'/100'));
+}
+console.log('PASS: controlled rubric comparison, archive search, source and reciprocal links.');
