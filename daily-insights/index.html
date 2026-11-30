@@ -31,6 +31,7 @@
    <p><a href="#index-break-even">November 27 worked example: when a faster lookup costs more</a></p>
    <p><a href="#fixed-recall-example">November 28 worked example: compare query settings at equal recall</a></p>
    <p><a href="#rubric-change-example">November 29 worked example: isolate a model change from a rubric change</a></p>
+   <p><a href="#paired-wins-example">November 30 worked example: same gain, different regressions</a></p>
    <noscript><p class="notice">Enable JavaScript to browse the insight archive. You can also <a href="https://github.com/cherenzac/idea-tracker/blob/main/daily-insights/insights.js">read the published entries on GitHub</a>.</p></noscript>
   </section>
   <section class="editorial-note" id="ema-worked-example" aria-labelledby="ema-example-heading">
@@ -96,9 +97,23 @@
    <p><a href="https://github.com/SpringCare/VERA-MH/releases/tag/v2.0.4">VERA-MH v2.0.4</a> rejects pooling if rubric dimension columns differ. Matching columns alone do not guarantee comparable scores: record the case set, rubric, grader and model versions. The numbers above are illustrative, not VERA-MH results or a recommendation to ignore changes in what a rubric measures.</p>
    <p><a href="#insight-2026-11-29-freeze-the-rubric-before-comparing">Back to the November 29 insight</a></p>
   </section>
+  <section class="editorial-note" id="paired-wins-example" aria-labelledby="paired-wins-heading">
+   <h2 id="paired-wins-heading">Worked example: the same gain can hide more regressions</h2>
+   <p>In two fictional comparisons of 100 shared cases, a win means the baseline fails and the candidate passes. A regression is the reverse. Cases where the two models agree do not contribute to the gain.</p>
+   <ul>
+    <li><strong>Candidate A:</strong> 9 wins, 1 regression, 90 agreements. Gain: 8 percentage points.</li>
+    <li><strong>Candidate B:</strong> 24 wins, 16 regressions, 60 agreements. Gain: 8 percentage points.</li>
+   </ul>
+   <details>
+    <summary>Calculate the exact paired p-value</summary>
+    <p>Under the null of equally likely wins and regressions, and assuming independent case pairs, condition on the <var>n</var> disagreements. For <var>k</var> equal to the smaller disagreement count, the two-sided exact McNemar p-value is twice the probability that <var>n</var> fair coin flips produce at most <var>k</var> heads, capped at 1. A uses <var>n</var> = 10 and <var>k</var> = 1 (p ≈ 0.021); B uses <var>n</var> = 40 and <var>k</var> = 16 (p ≈ 0.268).</p>
+    <p>These are two separate comparisons with the baseline, not a direct test of A versus B. Report severe regressions separately and account for clustering when cases share documents, users or templates; the independent-pairs calculation does not cover those dependencies.</p>
+   </details>
+   <p><a href="#insight-2026-11-30-count-wins-and-regressions">Back to the November 30 insight</a></p>
+  </section>
   <footer class="editorial-note"><p><strong>A small editorial notebook.</strong> Short, dated notes about building AI systems. Original thoughts are labeled; public-source inspiration includes a direct source link. These are design perspectives, not claims that a feature has been built.</p><p>No account, tracking or uploads. This page does not read private conversations, connect to X or update itself. New entries appear when a site update is published.</p><a href="../#project=ideas">Back to IdeaVision ↗</a></footer>
  </main>
- <script src="insights.js?v=20261129"></script>
+ <script src="insights.js?v=20261130"></script>
  <script src="insights-app.js?v=20261124"></script>
 </body>
 </html>

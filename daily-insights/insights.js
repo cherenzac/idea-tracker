@@ -252,6 +252,14 @@
     topics: ['AI', 'Agent harnesses', 'Agent governance'],
     kind: 'source',
     source: {name: 'SpringCare VERA-MH v2.0.4: rubric checks when pooling', url: 'https://github.com/SpringCare/VERA-MH/releases/tag/v2.0.4'}
+  },
+  {
+    id: '2026-11-30-count-wins-and-regressions',
+    date: '2026-11-30',
+    title: 'Count wins and regressions, not just the net gain',
+    summary: 'On the same 100 evaluation cases, nine wins and one regression give the same eight-point gain as 24 wins and 16 regressions. Report both counts: they reveal how much behavior changed, and an exact paired test uses the disagreements rather than treating the two pass rates as independent.',
+    topics: ['AI', 'Agent harnesses'],
+    kind: 'original'
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;
