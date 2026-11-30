@@ -114,7 +114,7 @@ Run `node --check pomodoro.js && node test-pomodoro.js` in addition to the five 
 
 ## Explore Projects and the modern retro screen
 
-The **Explore Projects** channel contains 58 original concepts inspired by linked primary sources, in five categories. They are ideas to build, not 58 functioning apps. Search, category and difficulty filters, 12-card pagination, a surprise picker, and browser-local favorites help choose a next project. Time estimates are rough MVP planning estimates; source tools may require models, APIs, accounts, hardware or paid services. Sources were inspected November 1, 2026; their future availability is outside this site's control.
+The **Explore Projects** channel contains 60 original concepts inspired by linked primary sources, in five categories. They are ideas to build, not 60 functioning apps. Search, category and difficulty filters, 12-card pagination, a surprise picker, and browser-local favorites help choose a next project. Time estimates are rough MVP planning estimates; source tools may require models, APIs, accounts, hardware or paid services. Sources were inspected November 1, 2026; their future availability is outside this site's control.
 
 Favorites use a separate `ideavision.saved-sparks.v1` localStorage key. They never alter the existing notebook. Storage failure is visible and falls back to in-memory use; no ideas/favorites are uploaded. The screen is wider with a mint chassis, pale reading surface and violet/coral accents, retaining decorative dials and the existing working tools. Respect reduced-motion preferences. The image-search reference informed colors and proportions only; no third-party image was copied.
 
@@ -308,3 +308,8 @@ Fair Test Studio’s `#mirror-check` section compares four synthetic caption sty
 Surprise me now jumps to a matching card and focuses its heading without replacing the search text or clearing filters. When more than one concept matches, consecutive picks differ. The last pick stays in memory for this page only; favorites and notebook data are unchanged. Run `node test-explore.js` for filter retention, destination page, focus and repeat handling.
 
 Fair-Share Scoreboard is a new Explore idea about comparing pooled versus equally weighted scores for fictional clue helpers. It is a proposal, not a deployed scoring app.
+
+
+### November 29 Pacific evening: Draw each matching idea once
+
+Explore's Surprise Me samples without replacement from the current matching ideas until the set is exhausted. The next cycle avoids repeating the boundary card when more than one matches. A different result set on the next click starts a fresh cycle; filters, favorites, and keyboard focus behavior are preserved. The draw history is held only in memory. **Twin Clue Split Lab** is one new concept, not a deployed model: it compares example-based and clue-family holdouts to show why paraphrase leakage can inflate evaluation scores.

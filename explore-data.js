@@ -649,5 +649,16 @@
     "sourceLabel": "Building resource: Python arithmetic mean",
     "sourceUrl": "https://docs.python.org/3/library/statistics.html#statistics.mean",
     "status": "Idea"
+  },
+  {
+    "id": "explore-60",
+    "title": "Twin Clue Split Lab",
+    "category": "AI & Agents",
+    "description": "Make fictional riddle cards with paraphrases that share a clue family. Compare an example-based train/test split with one that holds out entire families. Count shared families and compare scores before claiming the helper learned to solve new riddles.",
+    "difficulty": "Intermediate",
+    "buildTime": "A weekend",
+    "sourceLabel": "Building resource: scikit-learn group splits",
+    "sourceUrl": "https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);

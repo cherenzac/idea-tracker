@@ -1,22 +1,22 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const data=require('./explore-data'),api=require('./explore');
-assert.equal(data.length,59);assert.equal(new Set(data.map(p=>p.id)).size,59);assert.equal(new Set(data.map(p=>p.title)).size,59);
+assert.equal(data.length,60);assert.equal(new Set(data.map(p=>p.id)).size,60);assert.equal(new Set(data.map(p=>p.title)).size,60);
 for(const p of data){assert.equal(p.status,'Idea');assert(api.safeSource(p.sourceUrl));assert(['Beginner','Intermediate','Advanced'].includes(p.difficulty));for(const k of ['title','description','category','buildTime','sourceLabel'])assert(p[k]);}
-assert.equal(api.filterIdeas(data,'','all','all',[],false).length,59);
+assert.equal(api.filterIdeas(data,'','all','all',[],false).length,60);
 assert.equal(api.filterIdeas(data,'no-matching-project-here','all','all',[],false).length,0);
-assert.equal(api.filterIdeas(data,'','AI & Agents','all',[],false).length,19);
+assert.equal(api.filterIdeas(data,'','AI & Agents','all',[],false).length,20);
 assert.equal(api.filterIdeas(data,'','all','all',[data[0].id],true)[0],data[0]);
 assert.deepEqual(api.cleanSaved([data[0].id,data[0].id,'not-real'],data),[data[0].id]);
 assert.equal(api.safeSource('javascript:alert(1)'),false);assert.equal(api.safeSource('https://user:pass@example.com'),false);
 class Element{constructor(owner){this.owner=owner;this.children=[];this.listeners={};this.attrs={};this.value='';this.checked=false;this.disabled=false;this.dataset={};this.textContent='';}append(...children){this.children.push(...children);}replaceChildren(...children){this.children=children;}setAttribute(k,v){this.attrs[k]=v;}addEventListener(k,f){this.listeners[k]=f;}querySelectorAll(){return this.children;}fire(k){if(!this.disabled)this.listeners[k]?.();}focus(){this.owner.activeElement=this;}}
 function run(broken=false,random=Math.random){const els={};const doc={activeElement:null};const get=id=>els[id]??=new Element(doc);get('explore-level').value='all';const values={};const context={window:{IdeaVisionExplore:data},document:Object.assign(doc,{getElementById:get,createElement:()=>new Element(doc)}),URL,Math:{random,max:Math.max,ceil:Math.ceil,min:Math.min,floor:Math.floor},localStorage:{getItem:()=>null,setItem:(k,v)=>{if(broken)throw Error('blocked');values[k]=v;}}};vm.runInNewContext(fs.readFileSync('./explore.js','utf8'),context);return{els,get,values,doc};}
-const {get,values}=run();assert.equal(get('explore-grid').children.length,12);assert(get('explore-count').textContent.startsWith('59 of 59'));
+const {get,values}=run();assert.equal(get('explore-grid').children.length,12);assert(get('explore-count').textContent.startsWith('60 of 60'));
 get('explore-next').fire('click');assert.equal(get('explore-page').textContent,'Page 2 of 5');
 get('explore-grid').children[0].children[4].children[0].fire('click');assert.equal(JSON.parse(values['ideavision.saved-sparks.v1']).length,1);
 get('explore-saved').checked=true;get('explore-saved').fire('change');assert.equal(get('explore-grid').children.length,1);get('explore-grid').children[0].children[4].children[0].fire('click');assert.equal(get('explore-surprise').disabled,true);
-get('explore-clear').fire('click');assert.equal(get('explore-grid').children.length,12);get('explore-surprise').fire('click');assert.equal(get('explore-search').value,'');assert.match(get('explore-count').textContent,/^59 of 59/);get('explore-clear').fire('click');
-get('explore-categories').children[1].fire('click');assert.equal(get('explore-grid').children.length,12);get('explore-next').fire('click');assert.equal(get('explore-grid').children.length,7);
+get('explore-clear').fire('click');assert.equal(get('explore-grid').children.length,12);get('explore-surprise').fire('click');assert.equal(get('explore-search').value,'');assert.match(get('explore-count').textContent,/^60 of 60/);get('explore-clear').fire('click');
+get('explore-categories').children[1].fire('click');assert.equal(get('explore-grid').children.length,12);get('explore-next').fire('click');assert.equal(get('explore-grid').children.length,8);
 const b=run(true);b.get('explore-grid').children[0].children[4].children[0].fire('click');assert(b.get('explore-message').textContent.includes('could not be saved'));
 const k=run();
 const saveAt=(i=0)=>k.get('explore-grid').children[i].children[4].children[0];
@@ -30,7 +30,7 @@ assert.equal(saveAt().attrs['aria-pressed'],'true');
 k.get('explore-saved').checked=true;k.get('explore-saved').fire('change');
 saveAt().focus();saveAt().fire('click');
 assert.equal(k.doc.activeElement,k.get('explore-count'),'removing the only visible favorite keeps focus in results');
-assert.equal(k.get('explore-count').textContent,'0 of 59 concepts');
+assert.equal(k.get('explore-count').textContent,'0 of 60 concepts');
 k.get('explore-clear').fire('click');
 for(let i=0;i<4;i++)k.get('explore-next').fire('click');
 assert.equal(k.get('explore-page').textContent,'Page 5 of 5');
@@ -64,6 +64,21 @@ assert.equal(surprise.doc.activeElement.textContent,filtered.at(-2).title,'avoid
 sg('explore-clear').fire('click');
 sg('explore-surprise').fire('click');
 assert.equal(sg('explore-page').textContent,'Page 5 of 5');
-assert.equal(surprise.doc.activeElement.textContent,'Fair-Share Scoreboard');
-assert.match(sg('explore-count').textContent,/^59 of 59/);
-console.log('PASS: 59 sourced ideas, filters, pagination, favorites, surprise, empty state, unsafe links and storage failures.');
+assert.equal(surprise.doc.activeElement.textContent,'Twin Clue Split Lab');
+assert.match(sg('explore-count').textContent,/^60 of 60/);
+console.log('PASS: 60 sourced ideas, filters, pagination, favorites, surprise, empty state, unsafe links and storage failures.');
+
+const draws=data.slice(0,5);
+for(const rng of [()=>0,()=>0.9999]){
+ const pick=api.createSurprisePicker(rng);
+ const firstRound=draws.map(()=>pick(draws).id);
+ assert.equal(new Set(firstRound).size,draws.length);
+ const next=pick(draws).id;
+ assert.notEqual(next,firstRound.at(-1),'no repeat at cycle boundary');
+ assert.equal(new Set([next,...draws.slice(1).map(()=>pick(draws).id)]).size,draws.length);
+ assert.equal(pick([]),null);
+ assert.equal(pick([draws[0]]),draws[0]);
+ assert.equal(pick([draws[0]]),draws[0],'singleton remains available');
+ const changed=[draws[2],draws[3]];
+ assert.deepEqual(new Set([pick(changed).id,pick(changed).id]),new Set(changed.map(p=>p.id)));
+}

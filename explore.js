@@ -4,9 +4,25 @@
  function filterIdeas(items,query,category,level,saved,onlySaved){const words=String(query).trim().toLowerCase().split(/\s+/).filter(Boolean);return items.filter(p=>(category==='all'||p.category===category)&&(level==='all'||p.difficulty===level)&&(!onlySaved||saved.includes(p.id))&&words.every(w=>[p.title,p.description,p.category,p.difficulty].join(' ').toLowerCase().includes(w)));}
  function cleanSaved(ids,items){return Array.isArray(ids)?[...new Set(ids)].filter(id=>items.some(p=>p.id===id)):[];}
  function safeSource(url){try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}}
- if(typeof module!=='undefined'){module.exports={filterIdeas,cleanSaved,safeSource,PAGE_SIZE};return;}
+ // Draw uniformly among unseen matches. Reset only when the ordered match IDs change.
+ function createSurprisePicker(random=Math.random){
+  let scope=[],seen=new Set(),last;
+  return found=>{
+   const ids=found.map(p=>p.id);
+   if(ids.length!==scope.length||ids.some((id,i)=>id!==scope[i])){scope=ids;seen=new Set();}
+   if(!found.length)return null;
+   if(seen.size===found.length)seen.clear();
+   const unseen=found.filter(p=>!seen.has(p.id));
+   const pool=unseen.length>1?unseen.filter(p=>p.id!==last):unseen;
+   const pick=pool[Math.floor(random()*pool.length)];
+   seen.add(pick.id);last=pick.id;
+   return pick;
+  };
+ }
+ if(typeof module!=='undefined'){module.exports={filterIdeas,cleanSaved,safeSource,createSurprisePicker,PAGE_SIZE};return;}
  const items=root.IdeaVisionExplore||[],el=id=>document.getElementById(id);
- let category='all',page=0,saved=[],lastSurpriseId;
+ const pickSurprise=createSurprisePicker();
+ let category='all',page=0,saved=[];
  try{saved=cleanSaved(JSON.parse(localStorage.getItem(KEY)||'[]'),items);}catch{el('explore-message').textContent='Favorites are unavailable in this browser. You can still explore everything.';}
  function remember(){try{localStorage.setItem(KEY,JSON.stringify(saved));el('explore-message').textContent='Saved sparks updated on this device.';}catch{el('explore-message').textContent='Favorites work for this visit, but could not be saved on this device.';}}
  function matches(){return filterIdeas(items,el('explore-search').value,category,el('explore-level').value,saved,el('explore-saved').checked);}
@@ -36,6 +52,6 @@
  function changePage(offset){page+=offset;render();el('explore-count').focus();}
  el('explore-prev').addEventListener('click',()=>changePage(-1));el('explore-next').addEventListener('click',()=>changePage(1));
  el('explore-clear').addEventListener('click',()=>{category='all';page=0;el('explore-search').value='';el('explore-level').value='all';el('explore-saved').checked=false;el('explore-categories').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===0)));render();});
- el('explore-surprise').addEventListener('click',()=>{const found=matches();if(!found.length)return;const pool=found.length>1?found.filter(p=>p.id!==lastSurpriseId):found;const pick=pool[Math.floor(Math.random()*pool.length)];lastSurpriseId=pick.id;page=Math.floor(found.indexOf(pick)/PAGE_SIZE);render(undefined,pick.id);});
+ el('explore-surprise').addEventListener('click',()=>{const found=matches(),pick=pickSurprise(found);if(!pick)return;page=Math.floor(found.indexOf(pick)/PAGE_SIZE);render(undefined,pick.id);});
  render();
 })(typeof window!=='undefined'?window:globalThis);
