@@ -7,9 +7,12 @@
  // Draw uniformly among unseen matches. Reset only when the ordered match IDs change.
  function createSurprisePicker(random=Math.random){
   let scope=[],seen=new Set(),last;
-  return found=>{
+  function syncScope(found){
    const ids=found.map(p=>p.id);
    if(ids.length!==scope.length||ids.some((id,i)=>id!==scope[i])){scope=ids;seen=new Set();}
+  }
+  function pickFrom(found){
+   syncScope(found);
    if(!found.length)return null;
    if(seen.size===found.length)seen.clear();
    const unseen=found.filter(p=>!seen.has(p.id));
@@ -17,7 +20,12 @@
    const pick=pool[Math.floor(random()*pool.length)];
    seen.add(pick.id);last=pick.id;
    return pick;
+  }
+  pickFrom.remaining=found=>{
+   syncScope(found);
+   return scope.length-seen.size;
   };
+  return pickFrom;
  }
  if(typeof module!=='undefined'){module.exports={filterIdeas,cleanSaved,safeSource,createSurprisePicker,PAGE_SIZE};return;}
  const items=root.IdeaVisionExplore||[],el=id=>document.getElementById(id);
@@ -44,6 +52,11 @@
   if(!found.length)el('explore-grid').append(node('p','explore-empty','No sparks match yet. Try another search or clear the filters.'));
   el('explore-count').textContent=found.length+' of '+items.length+' concepts'+(found.length?' · showing '+(page*PAGE_SIZE+1)+'–'+Math.min((page+1)*PAGE_SIZE,found.length):'');
   el('explore-page').textContent='Page '+(page+1)+' of '+pages;el('explore-prev').disabled=page===0;el('explore-next').disabled=page===pages-1;el('explore-surprise').disabled=!found.length;
+  const remaining=pickSurprise.remaining(found);
+  const progress=el('explore-surprise-progress');progress.hidden=!found.length;
+  progress.textContent=!found.length?'':remaining?
+   remaining+' of '+found.length+' matching concepts still unseen in this shuffle.':
+   'You saw every matching concept. The next surprise starts a new shuffle.';
   if(featuredHeading)featuredHeading.focus();
   else if(focusedSaveId)(saveFocus||el('explore-count')).focus();
  }

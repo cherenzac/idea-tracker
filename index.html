@@ -62,7 +62,8 @@
         <p class="concept-note"><strong>Idea library, not 57 built apps.</strong> Each concept links to a real project or official building resource for inspiration. Our working tools are in Browse all projects above.</p>
         <div class="explore-toolbar"><label>Find your next spark<input type="search" id="explore-search" placeholder="Try music, AI, space, focus…"></label><label>Build level<select id="explore-level"><option value="all">Any level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label></div>
         <div id="explore-categories" class="explore-categories" role="group" aria-label="Project categories"></div>
-        <div class="explore-actions"><label class="saved-toggle"><input id="explore-saved" type="checkbox"> My saved sparks</label><button id="explore-surprise" type="button">✧ Surprise me</button><button id="explore-clear" type="button">Clear filters</button></div>
+        <div class="explore-actions"><label class="saved-toggle"><input id="explore-saved" type="checkbox"> My saved sparks</label><button id="explore-surprise" type="button" aria-describedby="explore-surprise-progress">✧ Surprise me</button><button id="explore-clear" type="button">Clear filters</button></div>
+        <p id="explore-surprise-progress" class="intro" hidden></p>
         <p id="explore-count" tabindex="-1" role="status" aria-live="polite"></p><p id="explore-message" role="status" aria-live="polite"></p>
         <div id="explore-grid" class="explore-grid"></div>
         <div class="explore-pagination"><button id="explore-prev" type="button">← Previous</button><span id="explore-page"></span><button id="explore-next" type="button">Next sparks →</button></div>
@@ -138,8 +139,8 @@
 <script src="brickword.js?v=1"></script>
 <script src="news.js?v=1"></script>
 <script src="pomodoro.js?v=1"></script>
-<script src="explore-data.js?v=9"></script>
-<script src="explore.js?v=2"></script>
+<script src="explore-data.js?v=10"></script>
+<script src="explore.js?v=3"></script>
 </body></html>
 
 

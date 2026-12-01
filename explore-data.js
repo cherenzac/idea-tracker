@@ -660,5 +660,16 @@
     "sourceLabel": "Building resource: scikit-learn group splits",
     "sourceUrl": "https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data",
     "status": "Idea"
+  },
+  {
+    "id": "explore-61",
+    "title": "One Stamp Only",
+    "category": "AI & Agents",
+    "description": "Give a pretend library helper one request to stamp a checkout card. Simulate a lost reply after the stamp was saved, then let the helper retry. Check the pretend ledger: two attempts can be fine, but two distinct stamps for the same request fail even if both printed receipts look right.",
+    "difficulty": "Intermediate",
+    "buildTime": "A weekend",
+    "sourceLabel": "Building resource: AWS on safe retries",
+    "sourceUrl": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);
