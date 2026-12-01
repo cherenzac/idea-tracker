@@ -260,6 +260,15 @@
     summary: 'On the same 100 evaluation cases, nine wins and one regression give the same eight-point gain as 24 wins and 16 regressions. Report both counts: they reveal how much behavior changed, and an exact paired test uses the disagreements rather than treating the two pass rates as independent.',
     topics: ['AI', 'Agent harnesses'],
     kind: 'original'
+  },
+  {
+    id: '2026-12-01-zero-is-not-a-safety-bound',
+    date: '2026-12-01',
+    title: 'Zero observed failures is not a safety bound',
+    summary: 'Give a zero-failure eval a denominator. If 100 independent, representative trials produce no failures, the one-sided 95% upper confidence limit is 2.95%, not zero. Similar variants can share failure modes, so do not assume every run adds independent evidence.',
+    topics: ['AI', 'Agent harnesses'],
+    kind: 'source',
+    source: {name: 'Hanley and Lippman-Hand, Interpreting Zero Numerators (JAMA, 1983)', url: 'https://jamanetwork.com/journals/jama/article-abstract/385438'}
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;
