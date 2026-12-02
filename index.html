@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IdeaVision — Tune into your next idea</title><link rel="stylesheet" href="style.css?v=20261128-surprise"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IdeaVision — Tune into your next idea</title><link rel="stylesheet" href="style.css?v=20261201-build-time"></head>
 <body>
 <main class="television">
   <header><span class="brand">◈ IDEA<span>VISION</span></span><span class="model">GOOD IDEAS. BRIGHTER SIGNAL.</span></header>
@@ -57,10 +57,10 @@
       <footer>Your browser. Your ideas. No accounts, no uploads.</footer>
       </div>
       <div id="panel-explore" role="region" aria-label="Explore Projects" hidden>
-        <div class="broadcast"><span>CH 05 / THE POSSIBILITY CHANNEL</span><span>57 PROJECT CONCEPTS</span></div>
+        <div class="broadcast"><span>CH 05 / THE POSSIBILITY CHANNEL</span><span id="explore-library-size">PROJECT CONCEPTS</span></div>
         <div class="explore-hero"><div><h1>What will you<br><em>make next?</em></h1><p class="intro">Small experiments. Big curiosity. Pick a spark, remix it, and make it yours.</p></div><div class="signal-art" aria-hidden="true"><span>✦</span><b>PLAY<br>CREATE<br>REPEAT</b></div></div>
-        <p class="concept-note"><strong>Idea library, not 57 built apps.</strong> Each concept links to a real project or official building resource for inspiration. Our working tools are in Browse all projects above.</p>
-        <div class="explore-toolbar"><label>Find your next spark<input type="search" id="explore-search" placeholder="Try music, AI, space, focus…"></label><label>Build level<select id="explore-level"><option value="all">Any level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label></div>
+        <p class="concept-note"><strong>Ideas to build, not deployed apps.</strong> Each concept links to a real project or official building resource for inspiration. Our working tools are in Browse all projects above.</p>
+        <div class="explore-toolbar"><label>Find your next spark<input type="search" id="explore-search" placeholder="Try music, AI, space, focus…"></label><label>Build level<select id="explore-level"><option value="all">Any level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label>Build time<select id="explore-time"><option value="all">Any time</option><option>An evening</option><option>A weekend</option><option>1–2 weeks</option></select></label></div>
         <div id="explore-categories" class="explore-categories" role="group" aria-label="Project categories"></div>
         <div class="explore-actions"><label class="saved-toggle"><input id="explore-saved" type="checkbox"> My saved sparks</label><button id="explore-surprise" type="button" aria-describedby="explore-surprise-progress">✧ Surprise me</button><button id="explore-clear" type="button">Clear filters</button></div>
         <p id="explore-surprise-progress" class="intro" hidden></p>
@@ -139,8 +139,8 @@
 <script src="brickword.js?v=1"></script>
 <script src="news.js?v=1"></script>
 <script src="pomodoro.js?v=1"></script>
-<script src="explore-data.js?v=10"></script>
-<script src="explore.js?v=3"></script>
+<script src="explore-data.js?v=11"></script>
+<script src="explore.js?v=4"></script>
 </body></html>
 
 

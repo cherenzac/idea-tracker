@@ -671,5 +671,16 @@
     "sourceLabel": "Building resource: AWS on safe retries",
     "sourceUrl": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
     "status": "Idea"
+  },
+  {
+    "id": "explore-62",
+    "title": "No Peeking Puzzle Lab",
+    "category": "AI & Agents",
+    "description": "Give two equally capable pretend puzzle helpers the same fictional test. Simulate fair coin-flip scores and compare naming a winner at a fixed checkpoint with stopping whenever one helper looks ahead. Repeat both rules on the same seeded runs and count how often each names a false winner.",
+    "difficulty": "Intermediate",
+    "buildTime": "A weekend",
+    "sourceLabel": "Building resource: Python seeded random generators",
+    "sourceUrl": "https://docs.python.org/3/library/random.html#random.Random",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);

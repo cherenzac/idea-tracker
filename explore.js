@@ -1,7 +1,7 @@
 'use strict';
 (function(root){
  const KEY='ideavision.saved-sparks.v1',PAGE_SIZE=12;
- function filterIdeas(items,query,category,level,saved,onlySaved){const words=String(query).trim().toLowerCase().split(/\s+/).filter(Boolean);return items.filter(p=>(category==='all'||p.category===category)&&(level==='all'||p.difficulty===level)&&(!onlySaved||saved.includes(p.id))&&words.every(w=>[p.title,p.description,p.category,p.difficulty].join(' ').toLowerCase().includes(w)));}
+ function filterIdeas(items,query,category,level,saved,onlySaved,buildTime='all'){const words=String(query).trim().toLowerCase().split(/\s+/).filter(Boolean);return items.filter(p=>(category==='all'||p.category===category)&&(level==='all'||p.difficulty===level)&&(buildTime==='all'||p.buildTime===buildTime)&&(!onlySaved||saved.includes(p.id))&&words.every(w=>[p.title,p.description,p.category,p.difficulty].join(' ').toLowerCase().includes(w)));}
  function cleanSaved(ids,items){return Array.isArray(ids)?[...new Set(ids)].filter(id=>items.some(p=>p.id===id)):[];}
  function safeSource(url){try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}}
  // Draw uniformly among unseen matches. Reset only when the ordered match IDs change.
@@ -33,7 +33,7 @@
  let category='all',page=0,saved=[];
  try{saved=cleanSaved(JSON.parse(localStorage.getItem(KEY)||'[]'),items);}catch{el('explore-message').textContent='Favorites are unavailable in this browser. You can still explore everything.';}
  function remember(){try{localStorage.setItem(KEY,JSON.stringify(saved));el('explore-message').textContent='Saved sparks updated on this device.';}catch{el('explore-message').textContent='Favorites work for this visit, but could not be saved on this device.';}}
- function matches(){return filterIdeas(items,el('explore-search').value,category,el('explore-level').value,saved,el('explore-saved').checked);}
+ function matches(){return filterIdeas(items,el('explore-search').value,category,el('explore-level').value,saved,el('explore-saved').checked,el('explore-time').value);}
  function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
  function render(focusedSaveId,featuredId){
   let saveFocus,featuredHeading;
@@ -60,11 +60,12 @@
   if(featuredHeading)featuredHeading.focus();
   else if(focusedSaveId)(saveFocus||el('explore-count')).focus();
  }
+ el('explore-library-size').textContent=String(items.length)+' PROJECT CONCEPTS';
  ['all',...new Set(items.map(p=>p.category))].forEach(c=>{const b=node('button','',c==='all'?'All sparks':c);b.type='button';b.setAttribute('aria-pressed',String(c===category));b.addEventListener('click',()=>{category=c;page=0;el('explore-categories').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();});el('explore-categories').append(b);});
- el('explore-search').addEventListener('input',()=>{page=0;render();});['explore-level','explore-saved'].forEach(id=>el(id).addEventListener('change',()=>{page=0;render();}));
+ el('explore-search').addEventListener('input',()=>{page=0;render();});['explore-level','explore-time','explore-saved'].forEach(id=>el(id).addEventListener('change',()=>{page=0;render();}));
  function changePage(offset){page+=offset;render();el('explore-count').focus();}
  el('explore-prev').addEventListener('click',()=>changePage(-1));el('explore-next').addEventListener('click',()=>changePage(1));
- el('explore-clear').addEventListener('click',()=>{category='all';page=0;el('explore-search').value='';el('explore-level').value='all';el('explore-saved').checked=false;el('explore-categories').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===0)));render();});
+ el('explore-clear').addEventListener('click',()=>{category='all';page=0;el('explore-search').value='';el('explore-level').value='all';el('explore-time').value='all';el('explore-saved').checked=false;el('explore-categories').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===0)));render();});
  el('explore-surprise').addEventListener('click',()=>{const found=matches(),pick=pickSurprise(found);if(!pick)return;page=Math.floor(found.indexOf(pick)/PAGE_SIZE);render(undefined,pick.id);});
  render();
 })(typeof window!=='undefined'?window:globalThis);
