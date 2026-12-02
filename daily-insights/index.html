@@ -33,6 +33,7 @@
    <p><a href="#rubric-change-example">November 29 worked example: isolate a model change from a rubric change</a></p>
    <p><a href="#paired-wins-example">November 30 worked example: same gain, different regressions</a></p>
    <p><a href="#zero-failures-example">December 1 worked example: what zero failures tells you</a></p>
+   <p><a href="#abstention-worked-example">December 2 worked example: 95% accuracy can resolve fewer requests</a></p>
    <noscript><p class="notice">Enable JavaScript to browse the insight archive. You can also <a href="https://github.com/cherenzac/idea-tracker/blob/main/daily-insights/insights.js">read the published entries on GitHub</a>.</p></noscript>
   </section>
   <section class="editorial-note" id="ema-worked-example" aria-labelledby="ema-example-heading">
@@ -119,9 +120,20 @@
    <p>Track which failure modes the test set actually covers. Repeated runs of similar prompts may be correlated, and a benchmark that omits a high-risk workflow tells you nothing about that workflow. This is a worked statistical example, not a release criterion or a safety guarantee.</p>
    <p><a href="#insight-2026-12-01-zero-is-not-a-safety-bound">Back to the December 1 insight</a></p>
   </section>
+  <section class="editorial-note" id="abstention-worked-example" aria-labelledby="abstention-worked-heading">
+   <h2 id="abstention-worked-heading">Worked example: score the requests the agent skips</h2>
+   <p>Run two fictional assistants on the same 100 requests with the same deadline. A correct resolution counts once. An automatic wrong answer, a failed handoff, or a result that arrives late does not count as a correct resolution.</p>
+   <ul>
+    <li><strong>Always answer:</strong> 100 answers, 90 correct. Coverage is 100%, answer accuracy is 90%, and 90 of 100 requests are resolved correctly.</li>
+    <li><strong>Defer low-confidence requests:</strong> 80 answers, 76 correct. Coverage is 80%, answer accuracy is 95%, and the agent alone resolves 76 of 100 requests correctly.</li>
+   </ul>
+   <p>Let <var>r</var> be the fallback’s number of correct, on-time resolutions among the 20 deferrals. Total correct resolutions are 76 + <var>r</var> out of 100. The fallback needs 14 to tie the baseline and 15 to beat it. If it gets 12, the end-to-end score is 88%, not 95%.</p>
+   <p>This is a fixed-batch comparison, not a production forecast. Select thresholds on validation data and measure on held-out traffic. Keep separate counts for severe wrong actions, fallback workload and latency. Equal resolution rates do not make two systems equally safe or equally costly.</p>
+   <p><a href="#insight-2026-12-02-keep-abstentions-in-the-denominator">Back to the December 2 insight</a></p>
+  </section>
   <footer class="editorial-note"><p><strong>A small editorial notebook.</strong> Short, dated notes about building AI systems. Original thoughts are labeled; public-source inspiration includes a direct source link. These are design perspectives, not claims that a feature has been built.</p><p>No account, tracking or uploads. This page does not read private conversations, connect to X or update itself. New entries appear when a site update is published.</p><a href="../#project=ideas">Back to IdeaVision ↗</a></footer>
  </main>
- <script src="insights.js?v=20261201"></script>
+ <script src="insights.js?v=20261202"></script>
  <script src="insights-app.js?v=20261124"></script>
 </body>
 </html>

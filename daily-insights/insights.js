@@ -269,6 +269,14 @@
     topics: ['AI', 'Agent harnesses'],
     kind: 'source',
     source: {name: 'Hanley and Lippman-Hand, Interpreting Zero Numerators (JAMA, 1983)', url: 'https://jamanetwork.com/journals/jama/article-abstract/385438'}
+  },
+  {
+    id: '2026-12-02-keep-abstentions-in-the-denominator',
+    date: '2026-12-02',
+    title: 'Keep abstentions in the denominator',
+    summary: 'A selective agent can be more accurate when it answers and still resolve fewer requests. Compare coverage and correct resolutions over the same input set, then measure how many deferred cases the fallback resolves correctly within the deadline.',
+    topics: ['AI', 'Agent harnesses', 'Agent governance'],
+    kind: 'original'
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;

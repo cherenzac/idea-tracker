@@ -275,3 +275,20 @@ console.log('PASS: fixed-recall example, quality-constrained comparison and reci
  for (const row of rubricRows) for (const n of row) assert(html.includes(n+'/100'));
 }
 console.log('PASS: controlled rubric comparison, archive search, source and reciprocal links.');
+
+// An answer-accuracy gain must be checked against the complete request set.
+{
+ const id='2026-12-02-keep-abstentions-in-the-denominator';
+ const entry=api.validateEntries(published).find(e=>e.id===id);
+ assert.equal(entry.kind,'original');
+ assert.match(html,/href="#abstention-worked-example"/);
+ assert.match(html,/id="abstention-worked-example" aria-labelledby="abstention-worked-heading"/);
+ assert.ok(html.includes(`href="#insight-${id}"`));
+ const total=100, answered=80, agentCorrect=76, baseline=90;
+ assert.equal(answered/total,0.80);
+ assert.equal(agentCorrect/answered,0.95);
+ assert.equal((agentCorrect+12)/total,0.88);
+ assert.equal(baseline-agentCorrect,14);
+ assert.equal(baseline-agentCorrect+1,15);
+}
+console.log('PASS: coverage, end-to-end fallback threshold and reciprocal insight links.');
