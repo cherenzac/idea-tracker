@@ -682,5 +682,16 @@
     "sourceLabel": "Building resource: Python seeded random generators",
     "sourceUrl": "https://docs.python.org/3/library/random.html#random.Random",
     "status": "Idea"
+  },
+  {
+    "id": "explore-63",
+    "title": "Confidence Jar",
+    "category": "AI & Agents",
+    "description": "Make fictional picture puzzles and give a pretend helper confidence labels like 50%, 70%, and 90%. Put predictions into jars by label, then compare each label with the fraction that came true. Show how many puzzles were in each jar so a tiny jar does not look like strong evidence.",
+    "difficulty": "Intermediate",
+    "buildTime": "A weekend",
+    "sourceLabel": "Building resource: scikit-learn calibration and reliability diagrams",
+    "sourceUrl": "https://scikit-learn.org/stable/modules/calibration.html#calibration-curves",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);

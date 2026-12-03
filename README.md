@@ -114,13 +114,15 @@ Run `node --check pomodoro.js && node test-pomodoro.js` in addition to the five 
 
 ## Explore Projects and the modern retro screen
 
-The **Explore Projects** channel contains 62 original concepts inspired by linked primary sources, in five categories. They are ideas to build, not 62 functioning apps. Search, category, estimated build time and difficulty filters, 12-card pagination, a surprise picker, and browser-local favorites help choose a next project. Time estimates are rough MVP planning estimates; source tools may require models, APIs, accounts, hardware or paid services. Sources were inspected November 1, 2026; their future availability is outside this site's control.
+The **Explore Projects** channel contains 63 original concepts inspired by linked primary sources, in five categories. They are ideas to build, not 63 functioning apps. Search, category, estimated build time and difficulty filters, view sorting, 12-card pagination, a surprise picker, and browser-local favorites help choose a next project. Time estimates are rough MVP planning estimates; source tools may require models, APIs, accounts, hardware or paid services. Sources were inspected November 1, 2026; their future availability is outside this site's control.
 
 Build time narrows ideas to an evening, a weekend, or 1–2 weeks alongside all other filters and applies to Surprise me. Clear filters resets it. The filter is not saved. No Peeking Puzzle Lab is a concept for exploring how repeatedly checking a running score can make an equally capable helper look better by chance.
 
 Favorites use a separate `ideavision.saved-sparks.v1` localStorage key. They never alter the existing notebook. Storage failure is visible and falls back to in-memory use; no ideas/favorites are uploaded. The screen is wider with a mint chassis, pale reading surface and violet/coral accents, retaining decorative dials and the existing working tools. Respect reduced-motion preferences. The image-search reference informed colors and proportions only; no third-party image was copied.
 
-Additional checks: `node --check explore.js && node test-explore.js`. This suite verifies 50 unique sourced concepts, safe source URLs, filters, pagination, favorites, surprise/empty states and storage failure. Run every existing suite after UI changes. `node test-undo.js` covers confirmed/canceled deletion, repeated undo, multiple deletions, active filters, unsaved edits, reload expiry and unavailable storage.
+**Sort ideas** changes only the view: catalog order, shortest estimated build first (ties stay in catalog order), or title A–Z. Sorting returns to page one without changing filters, favorites or the current Surprise shuffle. Clear filters leaves the sort alone; reload restores catalog order. Confidence Jar is a calibration concept, not a working AI feature.
+
+Additional checks: `node --check explore.js && node test-explore.js`. This suite verifies unique sourced concepts, safe source URLs, filters, pagination, favorites, surprise/empty states and storage failure. Run every existing suite after UI changes. `node test-undo.js` covers confirmed/canceled deletion, repeated undo, multiple deletions, active filters, unsaved edits, reload expiry and unavailable storage.
 
 
 
