@@ -26,14 +26,20 @@
    <div id="insight-list" class="insight-list"></div>
    <p id="insight-empty" class="empty" hidden>No insights match yet. Try another topic or clear the filters.</p>
    <nav id="insight-pagination" class="pagination" aria-label="Insight archive pages" hidden><button id="insight-prev" type="button">← Newer</button><span id="insight-page"></span><button id="insight-next" type="button">Older →</button></nav>
-   <p><a href="#ema-worked-example">November 21 worked example: order and moving averages</a></p>
-   <p><a href="#snapshot-worked-example">November 26 worked example: a late order changes the answer key</a></p>
-   <p><a href="#index-break-even">November 27 worked example: when a faster lookup costs more</a></p>
-   <p><a href="#fixed-recall-example">November 28 worked example: compare query settings at equal recall</a></p>
-   <p><a href="#rubric-change-example">November 29 worked example: isolate a model change from a rubric change</a></p>
-   <p><a href="#paired-wins-example">November 30 worked example: same gain, different regressions</a></p>
-   <p><a href="#zero-failures-example">December 1 worked example: what zero failures tells you</a></p>
-   <p><a href="#abstention-worked-example">December 2 worked example: 95% accuracy can resolve fewer requests</a></p>
+   <details class="worked-index">
+    <summary>Jump to a worked example</summary>
+    <ul>
+     <li><a href="#risk-slice-example">December 3: the same confidence score can hide six misses</a></li>
+     <li><a href="#abstention-worked-example">December 2 worked example: 95% accuracy can resolve fewer requests</a></li>
+     <li><a href="#zero-failures-example">December 1 worked example: what zero failures tells you</a></li>
+     <li><a href="#paired-wins-example">November 30 worked example: same gain, different regressions</a></li>
+     <li><a href="#rubric-change-example">November 29 worked example: isolate a model change from a rubric change</a></li>
+     <li><a href="#fixed-recall-example">November 28 worked example: compare query settings at equal recall</a></li>
+     <li><a href="#index-break-even">November 27 worked example: when a faster lookup costs more</a></li>
+     <li><a href="#snapshot-worked-example">November 26 worked example: a late order changes the answer key</a></li>
+     <li><a href="#ema-worked-example">November 21 worked example: order and moving averages</a></li>
+    </ul>
+   </details>
    <noscript><p class="notice">Enable JavaScript to browse the insight archive. You can also <a href="https://github.com/cherenzac/idea-tracker/blob/main/daily-insights/insights.js">read the published entries on GitHub</a>.</p></noscript>
   </section>
   <section class="editorial-note" id="ema-worked-example" aria-labelledby="ema-example-heading">
@@ -131,9 +137,20 @@
    <p>This is a fixed-batch comparison, not a production forecast. Select thresholds on validation data and measure on held-out traffic. Keep separate counts for severe wrong actions, fallback workload and latency. Equal resolution rates do not make two systems equally safe or equally costly.</p>
    <p><a href="#insight-2026-12-02-keep-abstentions-in-the-denominator">Back to the December 2 insight</a></p>
   </section>
+  <section class="editorial-note" id="risk-slice-example" aria-labelledby="risk-slice-heading">
+   <h2 id="risk-slice-heading">Worked example: the same confidence score can hide six misses</h2>
+   <p>Two fictional assistants flag quality-control reports for review. The test set has 90 routine reports and 10 safety exceptions. On every report, both assistants predict a 90% chance that their chosen label is correct. A separate human review supplies the correct label.</p>
+   <ul>
+    <li><strong>Assistant A:</strong> 81/90 routine and 9/10 exceptions correct. One exception is mislabeled.</li>
+    <li><strong>Assistant B:</strong> 86/90 routine and 4/10 exceptions correct. Six exceptions are mislabeled.</li>
+   </ul>
+   <p>For this binary correctness event, a correct label contributes (0.90 − 1)² = 0.01 and an incorrect label contributes (0.90 − 0)² = 0.81. Both assistants have 90 correct labels overall, so both have a pooled Brier score of (90 × 0.01 + 10 × 0.81) / 100 = 0.09. On exceptions alone, A scores 0.09 and B scores 0.49. Lower is better.</p>
+   <p>Before changing what a system may handle automatically, define observable risk slices in advance, report their sample sizes and error types, and evaluate on held-out cases. Ten exceptions are enough for this counterexample, not enough to establish stable calibration or a safe threshold. This is a synthetic example of confidence in a chosen label, not multiclass calibration or an implementation of <a href="https://proceedings.mlr.press/v80/hebert-johnson18a.html">Hebert-Johnson and colleagues’ multicalibration method</a>.</p>
+   <p><a href="#insight-2026-12-03-break-out-high-risk-confidence">Back to the December 3 insight</a></p>
+  </section>
   <footer class="editorial-note"><p><strong>A small editorial notebook.</strong> Short, dated notes about building AI systems. Original thoughts are labeled; public-source inspiration includes a direct source link. These are design perspectives, not claims that a feature has been built.</p><p>No account, tracking or uploads. This page does not read private conversations, connect to X or update itself. New entries appear when a site update is published.</p><a href="../#project=ideas">Back to IdeaVision ↗</a></footer>
  </main>
- <script src="insights.js?v=20261202"></script>
+ <script src="insights.js?v=20261203"></script>
  <script src="insights-app.js?v=20261124"></script>
 </body>
 </html>

@@ -292,3 +292,22 @@ console.log('PASS: controlled rubric comparison, archive search, source and reci
  assert.equal(baseline-agentCorrect+1,15);
 }
 console.log('PASS: coverage, end-to-end fallback threshold and reciprocal insight links.');
+
+{
+ const entry=published.find(x=>x.id==='2026-12-03-break-out-high-risk-confidence');
+ assert(entry);
+ const list=html.match(/<details class="worked-index">([\s\S]+?)<\/details>/)?.[1];
+ assert(list,'There should be a collapsible worked-example index.');
+ const links=[...list.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(links.length,new Set(links).size);
+ assert.equal(links[0],'risk-slice-example');
+ for(const id of links) assert(html.includes('id="'+id+'"'),'Missing anchor: '+id);
+ assert(html.includes('href="#insight-'+entry.id+'"'));
+ const brier=(correct,total)=>(correct*(.9-1)**2+(total-correct)*.9**2)/total;
+ for(const [routine,exceptions,expected] of [[81,9,.09],[86,4,.49]]){
+  assert.equal(routine+exceptions,90);
+  assert(Math.abs(brier(routine+exceptions,100)-.09)<1e-12);
+  assert(Math.abs(brier(exceptions,10)-expected)<1e-12);
+ }
+}
+console.log('PASS: worked-example index links and Brier score on pooled and exception slices.');

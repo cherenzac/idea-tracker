@@ -277,6 +277,14 @@
     summary: 'A selective agent can be more accurate when it answers and still resolve fewer requests. Compare coverage and correct resolutions over the same input set, then measure how many deferred cases the fallback resolves correctly within the deadline.',
     topics: ['AI', 'Agent harnesses', 'Agent governance'],
     kind: 'original'
+  },
+  {
+    id: '2026-12-03-break-out-high-risk-confidence',
+    date: '2026-12-03',
+    title: 'Break out confidence on high-risk cases',
+    summary: 'Two assistants can make identical 90% confidence claims, both get 90 of 100 cases right, and tie on the Brier score. One can still miss six of ten high-risk cases while the other misses one. Report outcomes and confidence by the slices that change what you let the system do.',
+    topics: ['AI', 'Agent harnesses', 'Agent governance'],
+    kind: 'original'
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;
