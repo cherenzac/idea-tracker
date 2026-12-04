@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Echo Vote Workshop | IdeaVision</title>
+<link rel="stylesheet" href="workshop.css?v=1">
+<script src="workshop.js?v=1" defer></script>
+</head>
+<body>
+<main>
+<a class="back" href="../">← IdeaVision launcher</a>
+<header>
+<p class="eyebrow">IDEAVISION / WORKING TOY MODEL</p>
+<h1>Echo Vote Workshop</h1>
+<p>Three puzzle helpers vote on a yes-or-no answer. See how often the majority is right when votes are independent, and what changes when all three sometimes copy one shared answer.</p>
+</header>
+<section class="card" aria-labelledby="controls-title">
+<h2 id="controls-title">Set up the vote</h2>
+<label for="accuracy">Each helper’s chance of being right: <output id="accuracy-value" for="accuracy">70%</output></label>
+<input id="accuracy" type="range" min="0" max="100" value="70" aria-describedby="assumption">
+<label for="echo">Puzzles where all three copy the same answer: <output id="echo-value" for="echo">50%</output></label>
+<input id="echo" type="range" min="0" max="100" value="50" aria-describedby="assumption">
+<div class="presets" role="group" aria-label="Example settings">
+<button type="button" id="preset-independent">Independent votes</button>
+<button type="button" id="preset-echo">Everyone copies</button>
+<button type="button" id="preset-below">Below chance</button>
+</div>
+<p id="assumption">The shared answer is right just as often as one helper. On other puzzles the three votes are independent and equally accurate.</p>
+</section>
+<section class="card" aria-labelledby="results-title">
+<h2 id="results-title">Chance the answer is right</h2>
+<dl class="scores" aria-live="polite" aria-atomic="true">
+<div><dt>One helper</dt><dd id="score-one">70%</dd></div>
+<div><dt>Three independent voters</dt><dd id="score-independent">78.4%</dd></div>
+<div><dt>Three voters at your copy rate</dt><dd id="score-mixed">74.2%</dd></div>
+</dl>
+<p id="contrast">At this copy rate, three votes gain 4.2 percentage points over one helper.</p>
+<noscript><p>JavaScript is needed to recalculate; the page shows the default 70% / 50% example.</p></noscript>
+</section>
+<section class="card" aria-labelledby="math-title">
+<h2 id="math-title">What the model shows</h2>
+<p>For independent votes, the majority is right when exactly two or all three are right: <code>3p²(1−p) + p³</code>. If a fraction <var>q</var> of puzzles use one copied answer, weight the one-helper result by <var>q</var> and the independent result by <var>1−q</var>.</p>
+<p>Real judges can share errors without copying. This toy does not estimate that dependency, run an AI model, or measure a real system. Before trusting a real vote, check which cases the judges get wrong together, especially on the slices that matter.</p>
+<p><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm">Math reference: NIST binomial distribution</a></p>
+</section>
+</main>
+</body>
+</html>

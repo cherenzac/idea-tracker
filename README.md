@@ -93,7 +93,7 @@ Additional checks: `node --check brickword.js && node test-brickword.js`. Existi
 
 ## Scalable project navigation
 
-The launcher shows the last **five actually opened projects**, with a searchable **Browse all projects** directory and a native jump dropdown. It has eight real destinations; the twenty-three notebook concepts remain concepts, not invented deployed applications. Search supports multiple words across titles, descriptions, categories, statuses and tags. Directory height is bounded so 50+ projects do not make a 50-tab strip. Internal project URLs use `#project=bricks` (or `ideas`/`news`), support refresh and browser Back/Forward, and switching keeps unsaved form state.
+The launcher shows the last **five actually opened projects**, with a searchable **Browse all projects** directory and a native jump dropdown. It has nine real destinations; the twenty-three notebook concepts remain concepts, not invented deployed applications. Search supports multiple words across titles, descriptions, categories, statuses and tags. Directory height is bounded so 50+ projects do not make a 50-tab strip. Internal project URLs use `#project=bricks` (or `ideas`/`news`), support refresh and browser Back/Forward, and switching keeps unsaved form state.
 
 Navigation history stores only project IDs in `ideavision.recent-projects.v1`, independently of existing notebook storage. Unavailable storage degrades gracefully. Clear browser site data to clear recents (export your notebook first). Nothing is uploaded.
 
@@ -114,7 +114,7 @@ Run `node --check pomodoro.js && node test-pomodoro.js` in addition to the five 
 
 ## Explore Projects and the modern retro screen
 
-The **Explore Projects** channel contains 63 original concepts inspired by linked primary sources, in five categories. They are ideas to build, not 63 functioning apps. Search, category, estimated build time and difficulty filters, view sorting, 12-card pagination, a surprise picker, and browser-local favorites help choose a next project. Time estimates are rough MVP planning estimates; source tools may require models, APIs, accounts, hardware or paid services. Sources were inspected November 1, 2026; their future availability is outside this site's control.
+The **Explore Projects** channel contains 64 original concepts inspired by linked primary sources, in five categories. They are ideas to build, not 63 functioning apps. Search, category, estimated build time and difficulty filters, view sorting, 12-card pagination, a surprise picker, and browser-local favorites help choose a next project. Time estimates are rough MVP planning estimates; source tools may require models, APIs, accounts, hardware or paid services. Sources were inspected November 1, 2026; their future availability is outside this site's control.
 
 Build time narrows ideas to an evening, a weekend, or 1–2 weeks alongside all other filters and applies to Surprise me. Clear filters resets it. The filter is not saved. No Peeking Puzzle Lab is a concept for exploring how repeatedly checking a running score can make an equally capable helper look better by chance.
 
@@ -317,3 +317,10 @@ Fair-Share Scoreboard is a new Explore idea about comparing pooled versus equall
 ### November 29 Pacific evening: Draw each matching idea once
 
 Explore's Surprise Me samples without replacement from the current matching ideas until the set is exhausted. The next cycle avoids repeating the boundary card when more than one matches. A different result set on the next click starts a fresh cycle; filters, favorites, and keyboard focus behavior are preserved. The draw history is held only in memory. **Twin Clue Split Lab** is one new concept, not a deployed model: it compares example-based and clue-family holdouts to show why paraphrase leakage can inflate evaluation scores.
+
+
+## Echo Vote Workshop
+
+Run the local toy at `vote-workshop/` or open it from the launcher. Compare a single helper, three independent votes, and a mixture where a selected share of puzzles use one copied answer. The formula computes exact expectations for the stated assumptions, not samples or a real AI score. No requests, storage, accounts, or uploads. The related Explore concept, **Copycat Clue Panel**, is a separate experiment idea for measuring shared errors on a deck of fictional puzzles.
+
+Run `node test-vote-workshop.js` for exact examples, limiting cases, input updates and the launcher registration.

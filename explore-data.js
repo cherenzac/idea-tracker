@@ -693,5 +693,16 @@
     "sourceLabel": "Building resource: scikit-learn calibration and reliability diagrams",
     "sourceUrl": "https://scikit-learn.org/stable/modules/calibration.html#calibration-curves",
     "status": "Idea"
+  },
+  {
+    "id": "explore-64",
+    "title": "Copycat Clue Panel",
+    "category": "AI & Agents",
+    "description": "Give three pretend riddle judges the same shoe-box clues, then give each judge different clues for the same riddles. Compare majority accuracy and count wrong answers they agree on, separating easy and tricky cards. Keep a one-judge score as a baseline.",
+    "difficulty": "Intermediate",
+    "buildTime": "A weekend",
+    "sourceLabel": "Building resource: NIST binomial distribution",
+    "sourceUrl": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);

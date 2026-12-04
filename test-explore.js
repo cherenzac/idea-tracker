@@ -1,22 +1,22 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const data=require('./explore-data'),api=require('./explore');
-assert.equal(data.length,63);assert.equal(new Set(data.map(p=>p.id)).size,63);assert.equal(new Set(data.map(p=>p.title)).size,63);
+assert.equal(data.length,64);assert.equal(new Set(data.map(p=>p.id)).size,64);assert.equal(new Set(data.map(p=>p.title)).size,64);
 for(const p of data){assert.equal(p.status,'Idea');assert(api.safeSource(p.sourceUrl));assert(['Beginner','Intermediate','Advanced'].includes(p.difficulty));for(const k of ['title','description','category','buildTime','sourceLabel'])assert(p[k]);}
-assert.equal(api.filterIdeas(data,'','all','all',[],false).length,63);
+assert.equal(api.filterIdeas(data,'','all','all',[],false).length,64);
 assert.equal(api.filterIdeas(data,'no-matching-project-here','all','all',[],false).length,0);
-assert.equal(api.filterIdeas(data,'','AI & Agents','all',[],false).length,23);
+assert.equal(api.filterIdeas(data,'','AI & Agents','all',[],false).length,24);
 assert.equal(api.filterIdeas(data,'','all','all',[data[0].id],true)[0],data[0]);
 assert.deepEqual(api.cleanSaved([data[0].id,data[0].id,'not-real'],data),[data[0].id]);
 assert.equal(api.safeSource('javascript:alert(1)'),false);assert.equal(api.safeSource('https://user:pass@example.com'),false);
 class Element{constructor(owner){this.owner=owner;this.children=[];this.listeners={};this.attrs={};this.value='';this.checked=false;this.disabled=false;this.dataset={};this.textContent='';}append(...children){this.children.push(...children);}replaceChildren(...children){this.children=children;}setAttribute(k,v){this.attrs[k]=v;}addEventListener(k,f){this.listeners[k]=f;}querySelectorAll(){return this.children;}fire(k){if(!this.disabled)this.listeners[k]?.();}focus(){this.owner.activeElement=this;}}
 function run(broken=false,random=Math.random){const els={};const doc={activeElement:null};const get=id=>els[id]??=new Element(doc);get('explore-level').value='all';get('explore-time').value='all';get('explore-sort').value='catalog';const values={};const context={window:{IdeaVisionExplore:data},document:Object.assign(doc,{getElementById:get,createElement:()=>new Element(doc)}),URL,Math:{random,max:Math.max,ceil:Math.ceil,min:Math.min,floor:Math.floor},localStorage:{getItem:()=>null,setItem:(k,v)=>{if(broken)throw Error('blocked');values[k]=v;}}};vm.runInNewContext(fs.readFileSync('./explore.js','utf8'),context);return{els,get,values,doc};}
-const {get,values}=run();assert.equal(get('explore-grid').children.length,12);assert(get('explore-count').textContent.startsWith('63 of 63'));
+const {get,values}=run();assert.equal(get('explore-grid').children.length,12);assert(get('explore-count').textContent.startsWith('64 of 64'));
 get('explore-next').fire('click');assert.equal(get('explore-page').textContent,'Page 2 of 6');
 get('explore-grid').children[0].children[4].children[0].fire('click');assert.equal(JSON.parse(values['ideavision.saved-sparks.v1']).length,1);
 get('explore-saved').checked=true;get('explore-saved').fire('change');assert.equal(get('explore-grid').children.length,1);get('explore-grid').children[0].children[4].children[0].fire('click');assert.equal(get('explore-surprise').disabled,true);
-get('explore-clear').fire('click');assert.equal(get('explore-grid').children.length,12);get('explore-surprise').fire('click');assert.equal(get('explore-search').value,'');assert.match(get('explore-count').textContent,/^63 of 63/);get('explore-clear').fire('click');
-get('explore-categories').children[1].fire('click');assert.equal(get('explore-grid').children.length,12);get('explore-next').fire('click');assert.equal(get('explore-grid').children.length,11);
+get('explore-clear').fire('click');assert.equal(get('explore-grid').children.length,12);get('explore-surprise').fire('click');assert.equal(get('explore-search').value,'');assert.match(get('explore-count').textContent,/^64 of 64/);get('explore-clear').fire('click');
+get('explore-categories').children[1].fire('click');assert.equal(get('explore-grid').children.length,12);get('explore-next').fire('click');assert.equal(get('explore-grid').children.length,12);
 const b=run(true);b.get('explore-grid').children[0].children[4].children[0].fire('click');assert(b.get('explore-message').textContent.includes('could not be saved'));
 const k=run();
 const saveAt=(i=0)=>k.get('explore-grid').children[i].children[4].children[0];
@@ -30,7 +30,7 @@ assert.equal(saveAt().attrs['aria-pressed'],'true');
 k.get('explore-saved').checked=true;k.get('explore-saved').fire('change');
 saveAt().focus();saveAt().fire('click');
 assert.equal(k.doc.activeElement,k.get('explore-count'),'removing the only visible favorite keeps focus in results');
-assert.equal(k.get('explore-count').textContent,'0 of 63 concepts');
+assert.equal(k.get('explore-count').textContent,'0 of 64 concepts');
 k.get('explore-clear').fire('click');
 for(let i=0;i<5;i++)k.get('explore-next').fire('click');
 assert.equal(k.get('explore-page').textContent,'Page 6 of 6');
@@ -65,8 +65,8 @@ assert.equal(surprise.doc.activeElement.textContent,filtered.at(-2).title,'avoid
 sg('explore-clear').fire('click');
 sg('explore-surprise').fire('click');
 assert.equal(sg('explore-page').textContent,'Page 6 of 6');
-assert.equal(surprise.doc.activeElement.textContent,'Confidence Jar');
-assert.match(sg('explore-count').textContent,/^63 of 63/);
+assert.equal(surprise.doc.activeElement.textContent,'Copycat Clue Panel');
+assert.match(sg('explore-count').textContent,/^64 of 64/);
 
 
 const draws=data.slice(0,5);
@@ -89,7 +89,7 @@ for(const rng of [()=>0,()=>0.9999]){
 
 const progress=run(false,()=>0);
 const pg=progress.get;
-assert.match(pg('explore-surprise-progress').textContent,/^63 of 63/);
+assert.match(pg('explore-surprise-progress').textContent,/^64 of 64/);
 pg('explore-search').value='One Stamp Only';pg('explore-search').fire('input');
 assert.match(pg('explore-surprise-progress').textContent,/^1 of 1/);
 pg('explore-surprise').fire('click');
@@ -99,7 +99,7 @@ pg('explore-search').value='no matching project here';pg('explore-search').fire(
 assert.equal(pg('explore-surprise-progress').textContent,'');
 assert.equal(pg('explore-surprise-progress').hidden,true);
 pg('explore-clear').fire('click');
-assert.match(pg('explore-surprise-progress').textContent,/^63 of 63/);
+assert.match(pg('explore-surprise-progress').textContent,/^64 of 64/);
 assert.deepEqual(progress.values,{});
 assert.match(fs.readFileSync('./index.html','utf8'),/id="explore-surprise"[^>]*aria-describedby="explore-surprise-progress"/);
 
@@ -120,7 +120,7 @@ tt('explore-saved').checked=true;tt('explore-saved').fire('change');
 assert.equal(tt('explore-surprise').disabled,true);
 tt('explore-clear').fire('click');
 assert.equal(tt('explore-time').value,'all');
-assert.match(tt('explore-count').textContent,/^63 of 63/);
+assert.match(tt('explore-count').textContent,/^64 of 64/);
 assert.deepEqual(time.values,{});
 assert.match(fs.readFileSync('./index.html','utf8'),/<label>Build time<select id="explore-time">/);
 const sorted=run(false,()=>0.9999), ss=sorted.get;
@@ -135,16 +135,16 @@ ss('explore-sort').value='build-time';ss('explore-sort').fire('change');
 assert.equal(ss('explore-page').textContent,'Page 1 of 6');
 assert.equal(ss('explore-grid').children[0].children[1].textContent,byTime[0].title);
 ss('explore-surprise').fire('click');
-assert.equal(sorted.doc.activeElement.textContent,'Confidence Jar');
+assert.equal(sorted.doc.activeElement.textContent,'Copycat Clue Panel');
 const remaining=ss('explore-surprise-progress').textContent;
 ss('explore-sort').value='title';ss('explore-sort').fire('change');
 assert.equal(ss('explore-surprise-progress').textContent,remaining,'view sorting preserves the active shuffle');
 ss('explore-surprise').fire('click');
-assert.equal(sorted.doc.activeElement.textContent,'No Peeking Puzzle Lab');
+assert.equal(sorted.doc.activeElement.textContent,'Confidence Jar');
 ss('explore-search').value='Confidence Jar';ss('explore-search').fire('input');
 assert.equal(ss('explore-grid').children[0].children[1].textContent,'Confidence Jar');
 ss('explore-clear').fire('click');
 assert.equal(ss('explore-sort').value,'title','clear filters leaves view sort alone');
 assert.deepEqual(sorted.values,{},'sorting and surprises never write local data');
 assert.match(fs.readFileSync('./index.html','utf8'),/<label>Sort ideas<select id="explore-sort">/);
-console.log('PASS: 63 sourced concepts, combined filters, build-time constraint, surprise, paging, favorites, focus and storage failures.');
+console.log('PASS: 64 sourced concepts, combined filters, build-time constraint, surprise, paging, favorites, focus and storage failures.');
