@@ -285,6 +285,15 @@
     summary: 'Two assistants can make identical 90% confidence claims, both get 90 of 100 cases right, and tie on the Brier score. One can still miss six of ten high-risk cases while the other misses one. Report outcomes and confidence by the slices that change what you let the system do.',
     topics: ['AI', 'Agent harnesses', 'Agent governance'],
     kind: 'original'
+  },
+  {
+   id: '2026-12-04-a-vote-is-not-a-better-reference',
+   date: '2026-12-04',
+   title: 'Fix the judge before asking it to vote again',
+   summary: 'Three votes can lift overall accuracy while making this judge worse on the checks that matter most. Before adding votes, compare them on the same cases against independent evidence. Count false passes on known failures separately, and route unreliable checks to a better reference or a human.',
+   topics: ['AI', 'Agent harnesses', 'Agent governance'],
+   kind: 'source',
+   source: {name: 'Peng et al., RuVerBench (EMNLP 2026), Appendix D.4, Table 15', url: 'https://aclanthology.org/2026.emnlp-main.2192.pdf#page=18'}
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;

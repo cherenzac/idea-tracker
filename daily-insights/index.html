@@ -29,6 +29,7 @@
    <details class="worked-index">
     <summary>Jump to a worked example</summary>
     <ul>
+     <li><a href="#judge-vote-example">December 4: higher overall accuracy, more critical misses</a></li>
      <li><a href="#risk-slice-example">December 3: the same confidence score can hide six misses</a></li>
      <li><a href="#abstention-worked-example">December 2 worked example: 95% accuracy can resolve fewer requests</a></li>
      <li><a href="#zero-failures-example">December 1 worked example: what zero failures tells you</a></li>
@@ -148,9 +149,20 @@
    <p>Before changing what a system may handle automatically, define observable risk slices in advance, report their sample sizes and error types, and evaluate on held-out cases. Ten exceptions are enough for this counterexample, not enough to establish stable calibration or a safe threshold. This is a synthetic example of confidence in a chosen label, not multiclass calibration or an implementation of <a href="https://proceedings.mlr.press/v80/hebert-johnson18a.html">Hebert-Johnson and colleagues’ multicalibration method</a>.</p>
    <p><a href="#insight-2026-12-03-break-out-high-risk-confidence">Back to the December 3 insight</a></p>
   </section>
+  <section class="editorial-note" id="judge-vote-example" aria-labelledby="judge-vote-heading">
+   <h2 id="judge-vote-heading">Worked example: a higher score can hide more critical misses</h2>
+   <p>Suppose one judge is 90% accurate on each of 75 routine checks and 30% accurate on each of 25 consequential checks. With three equally accurate votes that are independent <em>for each fixed case</em>, the chance of a correct majority is <code>3p²(1 − p) + p³ = 3p² − 2p³</code>, where <var>p</var> is single-vote accuracy.</p>
+   <ul>
+    <li><strong>Overall:</strong> expected accuracy rises from 75.00% to 78.30%.</li>
+    <li><strong>Consequential checks:</strong> expected accuracy falls from 30.00% to 21.60%; expected misses rise from 17.5 to 19.6 out of 25.</li>
+   </ul>
+   <p>For a scheduling assistant, score the date actually written to the calendar against the date approved by the user. A polished confirmation is not the reference. Compare one and three votes on the same cases and count false passes among known wrong calendar outcomes separately. If the judge still misses these cases, check the calendar record directly or send ambiguous cases to a human.</p>
+   <p>These numbers are synthetic and assume independent votes, not repeated copies of the same judgment. In <a href="https://aclanthology.org/2026.emnlp-main.2192.pdf#page=18">Peng et al., Table 15</a>, five votes improved GPT-OSS-120B's correctness from 96.1% to 99.2% in its estimated above-chance rubric group, but reduced it from 10.5% to 4.4% in the below-chance group. Those groups were split by estimated single-vote accuracy, not severity.</p>
+   <p><a href="#insight-2026-12-04-a-vote-is-not-a-better-reference">Back to the December 4 insight</a> · <a href="../vote-workshop/">Try the Echo Vote Workshop</a></p>
+  </section>
   <footer class="editorial-note"><p><strong>A small editorial notebook.</strong> Short, dated notes about building AI systems. Original thoughts are labeled; public-source inspiration includes a direct source link. These are design perspectives, not claims that a feature has been built.</p><p>No account, tracking or uploads. This page does not read private conversations, connect to X or update itself. New entries appear when a site update is published.</p><a href="../#project=ideas">Back to IdeaVision ↗</a></footer>
  </main>
- <script src="insights.js?v=20261203"></script>
+ <script src="insights.js?v=20261204"></script>
  <script src="insights-app.js?v=20261124"></script>
 </body>
 </html>

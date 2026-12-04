@@ -300,7 +300,7 @@ console.log('PASS: coverage, end-to-end fallback threshold and reciprocal insigh
  assert(list,'There should be a collapsible worked-example index.');
  const links=[...list.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);
  assert.equal(links.length,new Set(links).size);
- assert.equal(links[0],'risk-slice-example');
+ assert(links.includes('risk-slice-example'));
  for(const id of links) assert(html.includes('id="'+id+'"'),'Missing anchor: '+id);
  assert(html.includes('href="#insight-'+entry.id+'"'));
  const brier=(correct,total)=>(correct*(.9-1)**2+(total-correct)*.9**2)/total;
@@ -311,3 +311,23 @@ console.log('PASS: coverage, end-to-end fallback threshold and reciprocal insigh
  }
 }
 console.log('PASS: worked-example index links and Brier score on pooled and exception slices.');
+
+{
+ const id='2026-12-04-a-vote-is-not-a-better-reference';
+ const entry=published.find(x=>x.id===id);
+ assert(entry && entry.kind==='source');
+ assert.match(html,/href="#judge-vote-example"/);
+ assert.match(html,/id="judge-vote-example" aria-labelledby="judge-vote-heading"/);
+ assert(html.includes('href="#insight-'+id+'"'));
+ assert(html.includes(entry.source.url));
+ assert(fs.existsSync('./vote-workshop/index.html'));
+ const majority=p=>3*p*p-2*p*p*p;
+ const percentage=p=>(100*p).toFixed(2)+'%';
+ const one=.75*.9+.25*.3;
+ const three=.75*majority(.9)+.25*majority(.3);
+ assert(three>one && majority(.3)<.3);
+ for(const n of [one,three,.3,majority(.3)]) assert(html.includes(percentage(n)));
+ assert(html.includes((25*(1-.3)).toFixed(1)));
+ assert(html.includes((25*(1-majority(.3))).toFixed(1)));
+}
+console.log('PASS: majority-vote arithmetic, slice regression, source and reciprocal links.');
