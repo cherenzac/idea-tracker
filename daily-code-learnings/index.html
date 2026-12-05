@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="One small code example a day, and why you might use it.">
+ <title>Daily Code Learnings · IdeaVision</title>
+ <style>
+  :root{color-scheme:dark;background:#101419;color:#e8edf2;font:1rem/1.6 system-ui,sans-serif}
+  *{box-sizing:border-box}body{margin:0}main{max-width:48rem;margin:auto;padding:clamp(1rem,5vw,3rem)}
+  a{color:#92edca;text-underline-offset:.25em}a:focus-visible{outline:2px solid #92edca;outline-offset:4px}
+  .hero{padding:2rem 0 1.5rem}h1,h2{line-height:1.1;margin:.5rem 0 .85rem}
+  h1{font-size:clamp(2.4rem,8vw,4.4rem);letter-spacing:-.055em}
+  h2{font-size:clamp(1.4rem,5vw,2rem);letter-spacing:-.02em}
+  .meta,.lede{color:#c3cdda}.meta{display:flex;flex-wrap:wrap;gap:.7rem;font-size:.9rem}
+  .language{color:#92edca}.lede{font-size:1.1rem}
+  article{min-width:0;margin-bottom:1rem;padding:clamp(1rem,4vw,2rem);border:1px solid #425259;border-radius:1rem;background:#192128}
+  pre{margin:1rem 0;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:.65rem;background:#0e1419;color:#c5f8e3;line-height:1.5}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.94em}
+ </style>
+</head>
+<body>
+ <main>
+  <nav aria-label="Breadcrumb"><a href="../">← Back to IdeaVision</a></nav>
+  <header class="hero">
+   <h1>Daily Code Learnings</h1>
+   <p class="lede">One small piece of code. One reason to use it.</p>
+  </header>
+  <section aria-label="Daily examples">
+   <!-- NEW ENTRIES: insert one article below this marker; newest Pacific date first. -->
+   <article id="2026-12-05-rust">
+    <div class="meta"><time datetime="2026-12-05">December 5, 2026</time><span class="language">Rust</span></div>
+    <h2>Approve the draft, not the button</h2>
+    <pre><code class="language-rust">let can_send = approved_draft.as_ref()
+    .is_some_and(|draft| draft == &amp;current_draft);</code></pre>
+    <p>Say you approved an email, then the agent changed the recipient. Would you still want it sent? This check says no if there’s no approval or if the draft changed. Keep the recipient, subject, and body together in the draft you compare, and run the check on the server right before sending. You still need to check who approved it and whether that approval is current.</p>
+    <a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.is_some_and">Rust docs: <code>Option::is_some_and</code></a>
+   </article>
+  </section>
+ </main>
+</body>
+</html>
