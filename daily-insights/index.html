@@ -29,6 +29,7 @@
    <details class="worked-index">
     <summary>Jump to a worked example</summary>
     <ul>
+     <li><a href="#unanimous-pass-audit">December 5: audit the cases both judges pass</a></li>
      <li><a href="#judge-vote-example">December 4: higher overall accuracy, more critical misses</a></li>
      <li><a href="#risk-slice-example">December 3: the same confidence score can hide six misses</a></li>
      <li><a href="#abstention-worked-example">December 2 worked example: 95% accuracy can resolve fewer requests</a></li>
@@ -160,9 +161,16 @@
    <p>These numbers are synthetic and assume independent votes, not repeated copies of the same judgment. In <a href="https://aclanthology.org/2026.emnlp-main.2192.pdf#page=18">Peng et al., Table 15</a>, five votes improved GPT-OSS-120B's correctness from 96.1% to 99.2% in its estimated above-chance rubric group, but reduced it from 10.5% to 4.4% in the below-chance group. Those groups were split by estimated single-vote accuracy, not severity.</p>
    <p><a href="#insight-2026-12-04-a-vote-is-not-a-better-reference">Back to the December 4 insight</a> · <a href="../vote-workshop/">Try the Echo Vote Workshop</a></p>
   </section>
+  <section class="editorial-note" id="unanimous-pass-audit" aria-labelledby="unanimous-pass-heading">
+   <h2 id="unanimous-pass-heading">Worked example: what disagreement review never sees</h2>
+   <p>Two fictional judges grade 100 support-agent answers. They disagree on 10 and both pass the other 90. An independent reference would reject 20 of those 90. Reviewing every disagreement still finds none of those 20 shared false passes.</p>
+   <p>Now reserve nine reviews for a simple random sample of the 90 unanimous passes, without replacement. Expect two shared false passes in that sample, but there’s still about a 9.2% chance of finding none. That chance is <code>(70/90) × (69/89) × … × (62/82)</code>, because every draw must be from the 70 cases the reference would pass.</p>
+   <p>In a real release, label both groups against an independent reference, such as the underlying transaction record or a blinded human review. Report sample sizes and error rates by group. If you estimate the whole-set error rate, weight the groups by their traffic shares, not by the number you reviewed. Don’t use the invented 20/90 rate to set a release threshold.</p>
+   <p><a href="#insight-2026-12-05-audit-the-agreements">Back to the December 5 insight</a> · <a href="../fair-test.html#audit-sampling">Try a related audit planner for independent draws</a></p>
+  </section>
   <footer class="editorial-note"><p><strong>A small editorial notebook.</strong> Short, dated notes about building AI systems. Original thoughts are labeled; public-source inspiration includes a direct source link. These are design perspectives, not claims that a feature has been built.</p><p>No account, tracking or uploads. This page does not read private conversations, connect to X or update itself. New entries appear when a site update is published.</p><a href="../#project=ideas">Back to IdeaVision ↗</a></footer>
  </main>
- <script src="insights.js?v=20261204"></script>
+ <script src="insights.js?v=20261205"></script>
  <script src="insights-app.js?v=20261124"></script>
 </body>
 </html>

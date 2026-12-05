@@ -331,3 +331,19 @@ console.log('PASS: worked-example index links and Brier score on pooled and exce
  assert(html.includes((25*(1-majority(.3))).toFixed(1)));
 }
 console.log('PASS: majority-vote arithmetic, slice regression, source and reciprocal links.');
+
+// December 5 example: the two audit strata and the linked planning tool.
+{
+ const html = fs.readFileSync('daily-insights/index.html','utf8');
+ const insight = published.find(x=>x.id==='2026-12-05-audit-the-agreements');
+ assert.ok(insight && insight.kind==='original');
+ assert.match(html, /href="#unanimous-pass-audit"/);
+ assert.match(html, /id="unanimous-pass-audit" aria-labelledby="unanimous-pass-heading"/);
+ assert.match(html, /id="unanimous-pass-heading"/);
+ assert.match(html, /href="#insight-2026-12-05-audit-the-agreements"/);
+ assert.match(fs.readFileSync('fair-test.html','utf8'), /id="audit-sampling"/);
+ let zeroSharedFailures=1;
+ for(let i=0;i<9;i++) zeroSharedFailures*=(70-i)/(90-i);
+ assert.equal((90-70)*9/90,2);
+ assert.equal((100*zeroSharedFailures).toFixed(1),'9.2');
+}

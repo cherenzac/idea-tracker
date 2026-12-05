@@ -294,6 +294,14 @@
    topics: ['AI', 'Agent harnesses', 'Agent governance'],
    kind: 'source',
    source: {name: 'Peng et al., RuVerBench (EMNLP 2026), Appendix D.4, Table 15', url: 'https://aclanthology.org/2026.emnlp-main.2192.pdf#page=18'}
+  },
+  {
+   id: '2026-12-05-audit-the-agreements',
+   date: '2026-12-05',
+   title: 'Audit the cases both judges pass',
+   summary: 'A review queue built only from judge disagreements can never catch a failure both judges pass. Keep that queue for diagnosis, but reserve a random sample of unanimous passes for independent review. Report the two groups separately: nine clean checks in a small sample are not a clean bill of health.',
+   topics: ['AI', 'Agent harnesses'],
+   kind: 'original'
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;
