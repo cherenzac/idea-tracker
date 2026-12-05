@@ -1,0 +1,21 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const root = fs.readFileSync('index.html', 'utf8');
+const page = fs.readFileSync('daily-code-learnings/index.html', 'utf8');
+assert.match(root, /href="daily-code-learnings\/"[^>]*>Daily Code Learnings/);
+assert.match(page, /<h1>Daily Code Learnings<\/h1>/);
+assert.match(page, /NEW ENTRIES:/);
+assert.match(page, /<a href="\.\.\/">← Back to IdeaVision<\/a>/);
+const cards = [...page.matchAll(/<article id="(\d{4}-\d{2}-\d{2})-[^"]+">([\s\S]+?)<\/article>/g)];
+assert.ok(cards.length, 'at least one dated article');
+const dates = cards.map(card => card[1]);
+assert.deepEqual([...new Set(dates)].sort().reverse(), dates, 'one entry per day, newest first');
+for (const [, date, card] of cards) {
+  assert.ok(card.includes(`<time datetime="${date}">`));
+  const lines = card.match(/<pre><code class="language-[a-z0-9-]+">([\s\S]+?)<\/code><\/pre>/)?.[1].trim().split('\n');
+  assert.ok(lines?.length >= 1 && lines.length <= 3, `${date} requires a short snippet`);
+  assert.equal([...card.matchAll(/<p>/g)].length, 1, `${date} requires one paragraph`);
+  assert.match(card, /<a href="https:\/\//);
+}
+console.log('Daily Code Learnings navigation and archive format passed');
