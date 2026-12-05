@@ -704,5 +704,16 @@
     "sourceLabel": "Building resource: NIST binomial distribution",
     "sourceUrl": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm",
     "status": "Idea"
+  },
+  {
+    "id": "explore-65",
+    "title": "Two Judges, One Deck",
+    "category": "AI & Agents",
+    "description": "Have two pretend judges label the same invented picture cards, then build a table of where they agree and disagree. Compare raw agreement with what their label choices would predict by chance. Try a deck where almost every card has the same label, and keep rare disagreements visible. Agreement does not tell you who is right.",
+    "difficulty": "Intermediate",
+    "buildTime": "A weekend",
+    "sourceLabel": "Building resource: scikit-learn Cohen’s kappa",
+    "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);

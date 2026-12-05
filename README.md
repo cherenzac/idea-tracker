@@ -114,7 +114,7 @@ Run `node --check pomodoro.js && node test-pomodoro.js` in addition to the five 
 
 ## Explore Projects and the modern retro screen
 
-The **Explore Projects** channel contains 64 original concepts inspired by linked primary sources, in five categories. They are ideas to build, not 63 functioning apps. Search, category, estimated build time and difficulty filters, view sorting, 12-card pagination, a surprise picker, and browser-local favorites help choose a next project. Time estimates are rough MVP planning estimates; source tools may require models, APIs, accounts, hardware or paid services. Sources were inspected November 1, 2026; their future availability is outside this site's control.
+The **Explore Projects** channel contains 65 original concepts inspired by linked primary sources, in five categories. They are ideas to build, not functioning apps. Search, category, estimated build time and difficulty filters, view sorting, 12-card pagination, a surprise picker, and browser-local favorites help choose a next project. Time estimates are rough MVP planning estimates; source tools may require models, APIs, accounts, hardware or paid services. Sources were inspected November 1, 2026; their future availability is outside this site's control.
 
 Build time narrows ideas to an evening, a weekend, or 1–2 weeks alongside all other filters and applies to Surprise me. Clear filters resets it. The filter is not saved. No Peeking Puzzle Lab is a concept for exploring how repeatedly checking a running score can make an equally capable helper look better by chance.
 
@@ -324,3 +324,7 @@ Explore's Surprise Me samples without replacement from the current matching idea
 Run the local toy at `vote-workshop/` or open it from the launcher. Compare a single helper, three independent votes, and a mixture where a selected share of puzzles use one copied answer. The formula computes exact expectations for the stated assumptions, not samples or a real AI score. No requests, storage, accounts, or uploads. The related Explore concept, **Copycat Clue Panel**, is a separate experiment idea for measuring shared errors on a deck of fictional puzzles.
 
 Run `node test-vote-workshop.js` for exact examples, limiting cases, input updates and the launcher registration.
+
+### See where matching sparks are
+
+Each category button now shows how many concepts match the current search, build filters, and saved-only setting before applying the category. A zero-count category stays available and explains how to find matches elsewhere; choosing it never clears the other filters. Counts cover all pages, update when an idea is saved or unsaved, and do not write to storage. **Two Judges, One Deck** is an idea for comparing agreement on invented labels with chance agreement, not a working evaluator or a measure of accuracy.
