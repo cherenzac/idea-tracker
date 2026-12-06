@@ -715,5 +715,16 @@
     "sourceLabel": "Building resource: scikit-learn Cohen’s kappa",
     "sourceUrl": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html",
     "status": "Idea"
+  },
+  {
+    "id": "explore-66",
+    "title": "Postcard Size Challenge",
+    "category": "AI & Agents",
+    "description": "Ask a pretend museum guide to fit facts onto a postcard. Give each fact a word cost and a usefulness score. Compare taking the highest score first with checking every combination on a tiny deck. Try a fact that must appear, then see how the best set changes when the postcard gets smaller.",
+    "difficulty": "Intermediate",
+    "buildTime": "A weekend",
+    "sourceLabel": "Building resource: Google OR-Tools on the knapsack problem",
+    "sourceUrl": "https://developers.google.com/optimization/pack/knapsack",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);

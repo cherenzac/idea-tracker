@@ -114,7 +114,7 @@ Run `node --check pomodoro.js && node test-pomodoro.js` in addition to the five 
 
 ## Explore Projects and the modern retro screen
 
-The **Explore Projects** channel contains 65 original concepts inspired by linked primary sources, in five categories. They are ideas to build, not functioning apps. Search, category, estimated build time and difficulty filters, view sorting, 12-card pagination, a surprise picker, and browser-local favorites help choose a next project. Time estimates are rough MVP planning estimates; source tools may require models, APIs, accounts, hardware or paid services. Sources were inspected November 1, 2026; their future availability is outside this site's control.
+The **Explore Projects** channel contains 66 original concepts inspired by linked primary sources, in five categories. They are ideas to build, not functioning apps. Search, category, estimated build time and difficulty filters, view sorting, 12-card pagination, a surprise picker, and browser-local favorites help choose a next project. Time estimates are rough MVP planning estimates; source tools may require models, APIs, accounts, hardware or paid services. Sources were inspected November 1, 2026; their future availability is outside this site's control.
 
 Build time narrows ideas to an evening, a weekend, or 1–2 weeks alongside all other filters and applies to Surprise me. Clear filters resets it. The filter is not saved. No Peeking Puzzle Lab is a concept for exploring how repeatedly checking a running score can make an equally capable helper look better by chance.
 
@@ -125,6 +125,8 @@ Favorites use a separate `ideavision.saved-sparks.v1` localStorage key. They nev
 Additional checks: `node --check explore.js && node test-explore.js`. This suite verifies unique sourced concepts, safe source URLs, filters, pagination, favorites, surprise/empty states and storage failure. Run every existing suite after UI changes. `node test-undo.js` covers confirmed/canceled deletion, repeated undo, multiple deletions, active filters, unsaved edits, reload expiry and unavailable storage.
 
 
+
+**Search all categories** appears when your filters match ideas outside the selected category. It changes only the category, returns to page one, and moves keyboard focus to the results count. The search, difficulty, build time, sorting, and favorites stay as they were. Postcard Size Challenge is an unbuilt idea about choosing which facts to keep when a summary has a hard length limit.
 
 ## Daily Insights
 

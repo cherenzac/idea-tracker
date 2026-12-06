@@ -68,9 +68,17 @@
    actions.append(save);if(safeSource(p.sourceUrl)){const link=node('a','',p.sourceLabel+' ↗');link.href=p.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','Inspiration for '+p.title+': '+p.sourceLabel+' (opens a new tab)');actions.append(link);}
    card.append(top,title,description,meta,actions);el('explore-grid').append(card);
   });
-  if(!found.length)el('explore-grid').append(node('p','explore-empty',acrossCategories.length?
-   'No sparks in this category. Choose a category with matches or select All sparks.':
-   'No sparks match yet. Try another search or clear the filters.'));
+  if(!found.length){
+   if(acrossCategories.length){
+    const empty=node('div','explore-empty');
+    const explanation=node('p','','No sparks in this category. Choose a category with matches, or keep your filters and search across all categories.');
+    const broaden=node('button','spark-save','Search all categories');
+    broaden.type='button';
+    broaden.addEventListener('click',()=>{category='all';page=0;render();el('explore-count').focus();});
+    empty.append(explanation,broaden);
+    el('explore-grid').append(empty);
+   }else el('explore-grid').append(node('p','explore-empty','No sparks match yet. Try another search or clear the filters.'));
+  }
   el('explore-count').textContent=found.length+' of '+items.length+' concepts'+(found.length?' · showing '+(page*PAGE_SIZE+1)+'–'+Math.min((page+1)*PAGE_SIZE,found.length):'');
   el('explore-page').textContent='Page '+(page+1)+' of '+pages;el('explore-prev').disabled=page===0;el('explore-next').disabled=page===pages-1;el('explore-surprise').disabled=!found.length;
   const remaining=pickSurprise.remaining(matched);
