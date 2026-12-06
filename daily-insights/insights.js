@@ -302,6 +302,18 @@
    summary: 'A review queue built only from judge disagreements can never catch a failure both judges pass. Keep that queue for diagnosis, but reserve a random sample of unanimous passes for independent review. Report the two groups separately: nine clean checks in a small sample are not a clean bill of health.',
    topics: ['AI', 'Agent harnesses'],
    kind: 'original'
+  },
+  {
+   id: '2026-12-06-test-the-evidence-the-model-sees',
+   date: '2026-12-06',
+   title: 'Test the evidence the model actually sees',
+   summary: 'Finding the right document is not the same as showing it to the model. Score whether the answer-bearing passage survives reranking, deduplication and the prompt’s token limit. Then measure answer quality separately, so you don’t blame the model for evidence it never received.',
+   topics: ['AI', 'RAG', 'Agent harnesses'],
+   kind: 'original',
+   workedExample: [
+    'Both runs retrieve the policy in their top five. The first prompt includes the section that answers the question; the second includes only the policy introduction because the prompt ran out of room.',
+    'The retrieval check passes in both runs. The prompt-evidence check passes once. Freeze the question, reference passage and document version, and check the actual prompt payload with a test fixture before judging the answer.'
+   ]
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;

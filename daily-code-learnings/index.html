@@ -9,6 +9,7 @@
   :root{color-scheme:dark;background:#101419;color:#e8edf2;font:1rem/1.6 system-ui,sans-serif}
   *{box-sizing:border-box}body{margin:0}main{max-width:48rem;margin:auto;padding:clamp(1rem,5vw,3rem)}
   a{color:#92edca;text-underline-offset:.25em}a:focus-visible{outline:2px solid #92edca;outline-offset:4px}
+  nav{display:flex;flex-wrap:wrap;gap:.35rem 1rem}nav a{padding:.4rem 0}
   .hero{padding:2rem 0 1.5rem}h1,h2{line-height:1.1;margin:.5rem 0 .85rem}
   h1{font-size:clamp(2.4rem,8vw,4.4rem);letter-spacing:-.055em}
   h2{font-size:clamp(1.4rem,5vw,2rem);letter-spacing:-.02em}
@@ -21,13 +22,20 @@
 </head>
 <body>
  <main>
-  <nav aria-label="Breadcrumb"><a href="../">← Back to IdeaVision</a></nav>
+  <nav aria-label="Reading navigation"><a href="../">← Back to IdeaVision</a> <a href="../daily-insights/">Daily Insights</a></nav>
   <header class="hero">
    <h1>Daily Code Learnings</h1>
    <p class="lede">One small piece of code. One reason to use it.</p>
   </header>
   <section aria-label="Daily examples">
    <!-- NEW ENTRIES: insert one article below this marker; newest Pacific date first. -->
+   <article id="2026-12-06-cpp">
+    <div class="meta"><time datetime="2026-12-06">December 6, 2026</time><span class="language">C++17</span></div>
+    <h2>Keep the first result when a tool call arrives twice</h2>
+    <pre><code class="language-cpp">auto [entry, first_seen] = calls.try_emplace(call_id, Status::pending);</code></pre>
+    <p>If a worker sees the same call ID twice, you don’t want the retry to reset a finished job to pending. With an <code>std::unordered_map</code>, this adds a pending entry only when the key is new; otherwise <code>entry</code> points to the existing value and <code>first_seen</code> is false. It only covers this map. Synchronize access if threads share it, and use a durable idempotency key at the side-effect boundary when jobs can outlive a worker or span machines.</p>
+    <a href="https://timsong-cpp.github.io/cppwp/n4659/unord.map.modifiers">C++17 working draft: <code>unordered_map::try_emplace</code></a>
+   </article>
    <article id="2026-12-05-rust">
     <div class="meta"><time datetime="2026-12-05">December 5, 2026</time><span class="language">Rust</span></div>
     <h2>Approve the draft, not the button</h2>

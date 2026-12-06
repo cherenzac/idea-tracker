@@ -19,3 +19,10 @@ for (const [, date, card] of cards) {
   assert.match(card, /<a href="https:\/\//);
 }
 console.log('Daily Code Learnings navigation and archive format passed');
+
+const insightPage = fs.readFileSync('daily-insights/index.html', 'utf8');
+assert.match(insightPage, /<nav[^>]+aria-label="Related reading"><a href="\.\.\/daily-code-learnings\/">/);
+assert.match(page, /<nav[^>]+aria-label="Reading navigation">[\s\S]*?<a href="\.\.\/daily-insights\/">Daily Insights<\/a><\/nav>/);
+const cpp = cards.find(([,, card]) => card.includes('language-cpp'));
+assert.ok(cpp && cpp[1] === '2026-12-06', 'December 6 uses C++');
+assert.match(cpp[2], /calls\.try_emplace\(call_id, Status::pending\)/);
