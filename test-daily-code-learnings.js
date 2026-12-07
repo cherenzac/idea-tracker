@@ -26,3 +26,14 @@ assert.match(page, /<nav[^>]+aria-label="Reading navigation">[\s\S]*?<a href="\.
 const cpp = cards.find(([,, card]) => card.includes('language-cpp'));
 assert.ok(cpp && cpp[1] === '2026-12-06', 'December 6 uses C++');
 assert.match(cpp[2], /calls\.try_emplace\(call_id, Status::pending\)/);
+const swift = cards.find(([,, card]) => card.includes('language-swift'));
+assert.ok(swift && swift[1] === '2026-12-07', 'December 7 uses Swift');
+assert.match(swift[2], /try Task\.checkCancellation\(\)\s+try await fetchNextChunk\(\)/);
+assert.match(insightPage, /href="#stop-timing-example"/);
+assert.match(insightPage, /id="stop-timing-example" aria-labelledby="stop-timing-heading"/);
+assert.match(insightPage, /href="#insight-2026-12-07-score-stop-at-the-destination"/);
+assert.match(insightPage, /href="\.\.\/daily-code-learnings\/#2026-12-07-swift"/);
+const stop = require('./daily-insights/insights.js').filter(entry => entry.date === '2026-12-07');
+assert.equal(stop.length, 1);
+assert.equal(stop[0].id, '2026-12-07-score-stop-at-the-destination');
+console.log('December 7 cancellation example, worked-example links, and unique date passed');

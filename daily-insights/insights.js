@@ -314,6 +314,14 @@
     'Both runs retrieve the policy in their top five. The first prompt includes the section that answers the question; the second includes only the policy introduction because the prompt ran out of room.',
     'The retrieval check passes in both runs. The prompt-evidence check passes once. Freeze the question, reference passage and document version, and check the actual prompt payload with a test fixture before judging the answer.'
    ]
+  },
+  {
+   id: '2026-12-07-score-stop-at-the-destination',
+   date: '2026-12-07',
+   title: 'Score the Stop button at the destination',
+   summary: 'A Stop button is an acknowledgment, not proof that work stopped. In an agent eval, compare when the server received Stop with when each action became irreversible. Separate actions prevented, already committed, and still unknown. A finished UI is not the record of what happened.',
+   topics: ['Agent harnesses', 'Agent governance'],
+   kind: 'original'
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;
