@@ -726,5 +726,16 @@
     "sourceLabel": "Building resource: Google OR-Tools on the knapsack problem",
     "sourceUrl": "https://developers.google.com/optimization/pack/knapsack",
     "status": "Idea"
+  },
+  {
+    "id": "explore-67",
+    "title": "Quiet Failure Clock",
+    "category": "AI & Agents",
+    "description": "Hide a few failed handoffs in a fictional library return log. Compare a pretend helper’s quick alerts with a scheduled check of the actual shelf record. Count misses at a fixed cutoff as well as detection time for cases found. Can the faster average belong to the system that misses more?",
+    "difficulty": "Intermediate",
+    "buildTime": "A weekend",
+    "sourceLabel": "Building resource: Google SRE on monitoring",
+    "sourceUrl": "https://sre.google/sre-book/monitoring-distributed-systems/",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);

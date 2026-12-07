@@ -9,7 +9,31 @@
   if(mode==='build-time')return [...items].sort((a,b)=>rank(a)-rank(b));
   return items;
  }
- function filterIdeas(items,query,category,level,saved,onlySaved,buildTime='all'){const words=String(query).trim().toLowerCase().split(/\s+/).filter(Boolean);return items.filter(p=>(category==='all'||p.category===category)&&(level==='all'||p.difficulty===level)&&(buildTime==='all'||p.buildTime===buildTime)&&(!onlySaved||saved.includes(p.id))&&words.every(w=>[p.title,p.description,p.category,p.difficulty].join(' ').toLowerCase().includes(w)));}
+ function searchText(value){return String(value??'').toLowerCase().replace(/\s+/g,' ').trim();}
+ // Only paired quotes group a phrase. An unfinished quote does not hide otherwise valid matches.
+ function searchTerms(query){
+  const terms=[];
+  const words=text=>terms.push(...searchText(text.replace(/"/g,' ')).split(' ').filter(Boolean));
+  let end=0;
+  for(const match of String(query).matchAll(/"([^"]*)"/g)){
+   words(String(query).slice(end,match.index));
+   const phrase=searchText(match[1]);
+   if(phrase)terms.push(phrase);
+   end=match.index+match[0].length;
+  }
+  words(String(query).slice(end));
+  return terms;
+ }
+ function matchesTerms(idea,terms){
+  const fields=[idea.title,idea.description,idea.category,idea.difficulty].map(searchText);
+  return terms.every(term=>fields.some(field=>field.includes(term)));
+ }
+ function filterIdeas(items,query,category,level,saved,onlySaved,buildTime='all'){
+  const terms=searchTerms(query);
+  return items.filter(p=>(category==='all'||p.category===category)&&(level==='all'||p.difficulty===level)
+   &&(buildTime==='all'||p.buildTime===buildTime)&&(!onlySaved||saved.includes(p.id))
+   &&(!terms.length||matchesTerms(p,terms)));
+ }
  function cleanSaved(ids,items){return Array.isArray(ids)?[...new Set(ids)].filter(id=>items.some(p=>p.id===id)):[];}
  function safeSource(url){try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}}
  // Draw uniformly among unseen matches. Reset only when the ordered match IDs change.
