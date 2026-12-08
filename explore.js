@@ -4,6 +4,8 @@
  const BUILD_ORDER=['An evening','A weekend','1–2 weeks'];
  const titleOrder=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
  function sortIdeas(items,mode){
+  // Catalog additions are appended; reverse a copy, never the source or saved IDs.
+  if(mode==='newest')return [...items].reverse();
   if(mode==='title')return [...items].sort((a,b)=>titleOrder.compare(a.title,b.title));
   const rank=idea=>{const i=BUILD_ORDER.indexOf(idea.buildTime);return i===-1?BUILD_ORDER.length:i;};
   if(mode==='build-time')return [...items].sort((a,b)=>rank(a)-rank(b));

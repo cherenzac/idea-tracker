@@ -737,5 +737,16 @@
     "sourceLabel": "Building resource: Google SRE on monitoring",
     "sourceUrl": "https://sre.google/sre-book/monitoring-distributed-systems/",
     "status": "Idea"
+  },
+  {
+    "id": "explore-68",
+    "title": "Puzzle Score Reversal",
+    "category": "AI & Agents",
+    "description": "Two pretend puzzle helpers play different mixes of easy and tricky cards. Helper A solves 9 of 10 easy and 32 of 80 tricky; B solves 72 of 90 easy and 3 of 10 tricky. A wins at each difficulty but loses overall. Re-score both helpers using the same mix, keeping the counts visible. Use invented scores only; this is a project idea, not a live AI evaluation.",
+    "difficulty": "Beginner",
+    "buildTime": "An evening",
+    "sourceLabel": "Building resource: Berkeley statistics on Simpson’s paradox",
+    "sourceUrl": "https://www.stat.berkeley.edu/~stark/SticiGui/Text/experiments.htm",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);
