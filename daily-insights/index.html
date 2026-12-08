@@ -30,6 +30,7 @@
    <details class="worked-index">
     <summary>Jump to a worked example</summary>
     <ul>
+     <li><a href="#stale-time-example">December 8: measure stale results after a correction</a></li>
      <li><a href="#stop-timing-example">December 7: test what Stop actually prevents</a></li>
      <li><a href="#unanimous-pass-audit">December 5: audit the cases both judges pass</a></li>
      <li><a href="#judge-vote-example">December 4: higher overall accuracy, more critical misses</a></li>
@@ -181,9 +182,19 @@
    <p>Record action IDs and use a common clock or causal trace. If timing is ambiguous, keep that outcome separate. Count late writes after Stop as their own failure mode, and decide which operations can actually be undone before offering an undo.</p>
    <p><a href="#insight-2026-12-07-score-stop-at-the-destination">Back to the December 7 insight</a> · <a href="../daily-code-learnings/#2026-12-07-swift">See the Swift cancellation check</a></p>
   </section>
+  <section class="editorial-note" id="stale-time-example" aria-labelledby="stale-time-heading">
+   <h2 id="stale-time-heading">Worked example: a correct finish can hide a stale result</h2>
+   <p>In a fictional policy search, someone corrects the region at 200 ms. The old search finishes at 320 ms and the corrected search at 1,000 ms. Both interfaces finish with the right result and take 800 ms from correction to that result.</p>
+   <ul>
+    <li><strong>Last response wins:</strong> The old answer is shown as current from 320 ms to 1,000 ms. That is 680 ms of stale exposure.</li>
+    <li><strong>Only the current request can update:</strong> Show that the new search is pending and ignore the old result. Stale exposure is zero in this trace, with the same 800 ms wait for a current result.</li>
+   </ul>
+   <p>Record the current request ID when each visible state changes. Count any old answer presented as current, not a result clearly labeled as historical. Keep the wait metric too: a blank screen forever cannot pass just because it never shows stale advice.</p>
+   <p><a href="#insight-2026-12-08-measure-stale-time">Back to the December 8 insight</a> · <a href="../daily-code-learnings/#2026-12-08-javascript">See the JavaScript request check</a></p>
+  </section>
   <footer class="editorial-note"><p><strong>A small editorial notebook.</strong> Short, dated notes about building AI systems. Original thoughts are labeled; public-source inspiration includes a direct source link. These are design perspectives, not claims that a feature has been built.</p><p>No account, tracking or uploads. This page does not read private conversations, connect to X or update itself. New entries appear when a site update is published.</p><a href="../#project=ideas">Back to IdeaVision ↗</a></footer>
  </main>
- <script src="insights.js?v=20261207"></script>
+ <script src="insights.js?v=20261208"></script>
  <script src="insights-app.js?v=20261124"></script>
 </body>
 </html>

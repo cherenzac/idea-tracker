@@ -322,6 +322,14 @@
    summary: 'A Stop button is an acknowledgment, not proof that work stopped. In an agent eval, compare when the server received Stop with when each action became irreversible. Separate actions prevented, already committed, and still unknown. A finished UI is not the record of what happened.',
    topics: ['Agent harnesses', 'Agent governance'],
    kind: 'original'
+  },
+  {
+   id: '2026-12-08-measure-stale-time',
+   date: '2026-12-08',
+   title: 'Measure what the user saw before the right answer',
+   summary: 'Two agent runs can finish with the same correct result, but only one may have shown advice from a superseded request along the way. After a correction, measure stale exposure and time to the first current result separately. Test both response orders, even when the query text is identical.',
+   topics: ['AI', 'Agent harnesses'],
+   kind: 'original'
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;

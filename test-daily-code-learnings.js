@@ -37,3 +37,39 @@ const stop = require('./daily-insights/insights.js').filter(entry => entry.date 
 assert.equal(stop.length, 1);
 assert.equal(stop[0].id, '2026-12-07-score-stop-at-the-destination');
 console.log('December 7 cancellation example, worked-example links, and unique date passed');
+
+const latest = cards.find(([, date]) => date === '2026-12-08');
+assert.ok(latest, 'December 8 lesson');
+const fragment = latest[2].match(/<code class="language-javascript">([\s\S]+?)<\/code>/)?.[1];
+assert.ok(fragment);
+assert.match(insightPage, /href="#stale-time-example"/);
+assert.match(insightPage, /id="stale-time-example" aria-labelledby="stale-time-heading"/);
+assert.match(latest[2], /href="\.\.\/daily-insights\/#stale-time-example"/);
+assert.match(insightPage, /href="\.\.\/daily-code-learnings\/#2026-12-08-javascript"/);
+assert.deepEqual(require('./daily-insights/insights.js').filter(entry => entry.date === '2026-12-08').map(entry => entry.id),
+  ['2026-12-08-measure-stale-time']);
+
+async function exercise(order, sameQuery) {
+  const rendered = [];
+  const pending = [];
+  const search = query => new Promise(resolve => pending.push({ query, resolve }));
+  const handler = new Function('search', 'render', `let latestRequest = 0; return async query => { ${fragment} }`)(
+    search, result => rendered.push(result)
+  );
+  const jobs = [handler('first'), handler(sameQuery ? 'first' : 'corrected')];
+  assert.deepEqual(pending.map(p => p.query), ['first', sameQuery ? 'first' : 'corrected']);
+  for (const i of order) {
+    pending[i].resolve(i);
+    await jobs[i];
+    if (i === 0 && order[0] === 0) assert.deepEqual(rendered, []);
+  }
+  assert.deepEqual(rendered, [1]);
+}
+(async () => {
+  await exercise([1, 0], false);
+  await exercise([0, 1], false);
+  await exercise([1, 0], true);
+  assert.equal(1000 - 320, 680);
+  assert.equal(1000 - 200, 800);
+  console.log('December 8 published JavaScript snippet, response orders, and worked-example links passed');
+})().catch(err => { console.error(err); process.exitCode = 1; });
