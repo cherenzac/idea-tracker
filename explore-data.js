@@ -748,5 +748,16 @@
     "sourceLabel": "Building resource: Berkeley statistics on Simpson’s paradox",
     "sourceUrl": "https://www.stat.berkeley.edu/~stark/SticiGui/Text/experiments.htm",
     "status": "Idea"
+  },
+  {
+    "id": "explore-69",
+    "title": "One More Clue",
+    "category": "AI & Agents",
+    "description": "Give a pretend riddle helper a clue card, then the same card with one extra true hint. Score both answers against the same answer key. Flag every pair where the extra hint turns a correct answer into a miss, even if the deck average improves. Keep ambiguous hints in a separate deck. A small fictional test finds examples, not a general guarantee.",
+    "difficulty": "Beginner",
+    "buildTime": "An evening",
+    "sourceLabel": "Building resource: CheckList on directional tests",
+    "sourceUrl": "https://aclanthology.org/2020.acl-main.442/",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);

@@ -13,9 +13,11 @@
     function stop() {
       image.hidden = true;
       image.removeAttribute("src");
+      // Play and Stop are different actions. The current label already names the action.
       button.textContent = "Play GIF";
-      button.setAttribute("aria-pressed", "false");
     }
+    // Start with the same label and unloaded state used after Stop or an error.
+    stop();
     stops.push(stop);
     card.addEventListener("toggle", () => { if (!card.open) stop(); });
     button.addEventListener("click", () => {
@@ -25,7 +27,6 @@
       image.src = clip;
       image.hidden = false;
       button.textContent = "Stop GIF";
-      button.setAttribute("aria-pressed", "true");
     });
     image.addEventListener("error", stop);
     button.hidden = false;
