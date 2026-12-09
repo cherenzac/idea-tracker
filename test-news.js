@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const {cleanQuery,safeUrl,feedUrl,xSearchUrl,normalizeHits,createFeedController}=require('./news');
 const now=Date.parse('2026-10-31T04:00:00Z');
 assert.equal(cleanQuery('  AI   agents  '),'AI agents');assert.equal(cleanQuery('x'.repeat(100)).length,80);
+assert.equal(safeUrl('http://example.com/'),null);assert.equal(safeUrl('https://user@example.com/'),null);
 assert.equal(safeUrl('javascript:alert(1)'),null);assert.equal(safeUrl('https://example.com/a'),'https://example.com/a');
 const u=new URL(feedUrl('AI agents',now));assert.equal(u.hostname,'hn.algolia.com');assert.equal(u.searchParams.get('query'),'AI agents');assert.equal(u.searchParams.get('tags'),'story');assert.ok(u.searchParams.get('numericFilters').startsWith('created_at_i>'));
 assert.equal(new URL(xSearchUrl('AI agents & tools')).searchParams.get('q'),'AI agents & tools');

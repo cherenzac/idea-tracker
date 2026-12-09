@@ -2,3 +2,12 @@
 .DS_Store
 *.log
 node_modules/
+
+# Local credentials (examples must contain placeholders only)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx

@@ -27,7 +27,7 @@ Then visit `http://localhost:8080`. Use a local server for consistent browser st
 
 The public repository contains code and fictional examples only. Ideas you type are stored in your browser's localStorage, not sent to GitHub or another server. There is no synchronization or account isolation: people using the same browser profile and origin can access that storage. Clearing site data removes it. Export JSON to make your own backup. Avoid sensitive information on a shared device. Exported files contain the ideas you entered; share them thoughtfully.
 
-Do not add passwords, API keys, private notes, or personal information to this repository. The notebook itself has no runtime dependencies or external network requests. AI Agent Radar requests Algolia when its panel is visible; the optional X preview described below is loaded only on request. External inspiration links open third-party websites with their own privacy practices and age requirements; no idea content is included in those links.
+Do not add passwords, API keys, private notes, or personal information to this repository. The notebook itself has no runtime dependencies or external network requests. AI Agent Radar requests Algolia when its panel is visible; X profiles open as outbound links only; no X script runs on this site. External inspiration links open third-party websites with their own privacy practices and age requirements; no idea content is included in those links.
 
 ## Saved-data upgrades
 
@@ -81,7 +81,7 @@ The tests exercise initial rendering, create/edit/cancel, filtering, deletion an
 
 Real recent Hacker News stories via the public Algolia search API, default topic **AI agents**, adjustable query and presets. Automatically checks on opening the news panel, and every five minutes while visible; pause/resume and manual refresh available. No server-side/background job runs after closing the page. Last successful check, actual HN submission dates, empty and stale/error states are shown. These are not original article publication dates or independent validation of community claims. Requests disclose only the search topic and normal network metadata to Algolia (credentials omitted); notebook data stays local. Upstream indexing and availability may lag.
 
-This is explicitly **not an X topic feed**. A latest-X-search outbound link follows the current query; the optional profile widget remains opt-in. Actual embedded X search requires authorized API access, server-side secrets and separately approved costs. No X API is connected, billed or scraped. No key belongs in public JavaScript.
+This is explicitly **not an X topic feed**. A latest-X-search outbound link follows the current query; a public handle can also be turned into an outbound profile link without embedding X. Actual embedded X search requires authorized API access, server-side secrets and separately approved costs. No X API is connected, billed or scraped. No key belongs in public JavaScript. Each page has an explicit browser content policy; only the home page permits the Algolia API connection. The policy is a second line of defense, not an isolation boundary between pages on the same origin. On GitHub Pages the page-level policy cannot set the HTTP-only frame-ancestors directive.
 
 Tests: `node test-news.js` checks URL safety, parsing, ordering, empty results, stale errors and request races. Browser/network integration checks are also required.
 
