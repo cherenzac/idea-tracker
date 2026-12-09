@@ -193,9 +193,19 @@
    <p>Record the current request ID when each visible state changes. Count any old answer presented as current, not a result clearly labeled as historical. Keep the wait metric too: a blank screen forever cannot pass just because it never shows stale advice.</p>
    <p><a href="#insight-2026-12-08-measure-stale-time">Back to the December 8 insight</a> · <a href="../daily-code-learnings/#2026-12-08-javascript">See the JavaScript request check</a></p>
   </section>
+  <section class="editorial-note" id="fresh-run-example" aria-labelledby="fresh-run-heading">
+   <h2 id="fresh-run-heading">Worked example: did the previous run change this one?</h2>
+   <p>A fictional research agent skips documents it has already read in the current run. Case A and Case B both need document 17, but they ask different questions. Run B alone, then run A followed by B on the same worker, with a new task for B. Hold the tool responses and source snapshot fixed.</p>
+   <ul>
+    <li><strong>B alone:</strong> The agent reads document 17 and returns the expected citation.</li>
+    <li><strong>A, then B:</strong> If B skips reading document 17 in this trace, check whether its per-run list was carried over from A.</li>
+   </ul>
+   <p>Do the same check in reverse order. A difference narrows the investigation; it doesn’t prove the cause by itself. For a system that deliberately remembers earlier turns, verify that memory in a separate multi-turn test.</p>
+   <p><a href="#insight-2026-12-09-replay-with-a-fresh-run">Back to the December 9 insight</a> · <a href="../daily-code-learnings/#2026-12-09-python">See the Python run-state example</a></p>
+  </section>
   <footer class="editorial-note"><p><strong>A small editorial notebook.</strong> Short, dated notes about building AI systems. Original thoughts are labeled; public-source inspiration includes a direct source link. These are design perspectives, not claims that a feature has been built.</p><p>No account, tracking or uploads. This page does not read private conversations, connect to X or update itself. New entries appear when a site update is published.</p><a href="../#project=ideas">Back to IdeaVision ↗</a></footer>
  </main>
- <script src="insights.js?v=20261208"></script>
+ <script src="insights.js?v=20261209"></script>
  <script src="insights-app.js?v=20261124"></script>
 </body>
 </html>

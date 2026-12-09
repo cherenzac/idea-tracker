@@ -30,6 +30,15 @@
   </header>
   <section aria-label="Daily examples">
    <!-- NEW ENTRIES: insert one article below this marker; newest Pacific date first. -->
+   <article id="2026-12-09-python">
+    <div class="meta"><time datetime="2026-12-09">December 9, 2026</time><span class="language">Python</span></div>
+    <h2>Give each run its own set</h2>
+    <pre><code class="language-python">from dataclasses import dataclass, field
+@dataclass
+class Run: seen: set[str] = field(default_factory=set)</code></pre>
+    <p>Use this for things a worker should remember only inside one run, like the document IDs it already checked. Each <code>Run()</code> gets its own empty set, so one test case can’t mark a document as seen for the next. This only covers the default: if you hand two runs the same set yourself, they still share it.</p>
+    <a href="https://docs.python.org/3/library/dataclasses.html#dataclasses.field">Python docs: <code>field(default_factory=...)</code></a> · <a href="../daily-insights/#fresh-run-example">See the two-run check</a>
+   </article>
    <article id="2026-12-08-javascript">
     <div class="meta"><time datetime="2026-12-08">December 8, 2026</time><span class="language">JavaScript</span></div>
     <h2>Keep an old search from replacing a newer one</h2>

@@ -330,6 +330,14 @@
    summary: 'Two agent runs can finish with the same correct result, but only one may have shown advice from a superseded request along the way. After a correction, measure stale exposure and time to the first current result separately. Test both response orders, even when the query text is identical.',
    topics: ['AI', 'Agent harnesses'],
    kind: 'original'
+  },
+  {
+   id: '2026-12-09-replay-with-a-fresh-run',
+   date: '2026-12-09',
+   title: 'Run the same eval case after a different task',
+   summary: 'Run a case alone, then run it after an unrelated case using the same worker. If the answer or tool trace changes, check what survived between runs: cached results, scratch state, or a tool client. Compare only cases that are supposed to start fresh.',
+   topics: ['AI', 'Agent harnesses'],
+   kind: 'original'
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;
