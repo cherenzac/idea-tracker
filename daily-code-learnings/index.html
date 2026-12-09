@@ -1,23 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-iv-theme="dark">
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <meta name="description" content="One small code example a day, and why you might use it.">
  <title>Daily Code Learnings · IdeaVision</title>
+ <link rel="stylesheet" href="../design.css?v=359c571d4feb">
  <style>
-  :root{color-scheme:dark;background:#101419;color:#e8edf2;font:1rem/1.6 system-ui,sans-serif}
+  :root{color-scheme:dark;background:var(--iv-bg);color:var(--iv-ink);font:1rem/1.6 var(--iv-font)}
   *{box-sizing:border-box}body{margin:0}main{max-width:48rem;margin:auto;padding:clamp(1rem,5vw,3rem)}
-  a{color:#92edca;text-underline-offset:.25em}a:focus-visible{outline:2px solid #92edca;outline-offset:4px}
+  a{color:var(--iv-accent);text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--iv-focus);outline-offset:4px}
   nav{display:flex;flex-wrap:wrap;gap:.35rem 1rem}nav a{padding:.4rem 0}
   .hero{padding:2rem 0 1.5rem}h1,h2{line-height:1.1;margin:.5rem 0 .85rem}
-  h1{font-size:clamp(2.4rem,8vw,4.4rem);letter-spacing:-.055em}
+  h1{font-size:clamp(2.4rem,8vw,4.4rem);letter-spacing:-.038em;font-family:var(--iv-display);font-weight:600}
   h2{font-size:clamp(1.4rem,5vw,2rem);letter-spacing:-.02em}
-  .meta,.lede{color:#c3cdda}.meta{display:flex;flex-wrap:wrap;gap:.7rem;font-size:.9rem}
-  .language{color:#92edca}.lede{font-size:1.1rem}
-  article{min-width:0;margin-bottom:1rem;padding:clamp(1rem,4vw,2rem);border:1px solid #425259;border-radius:1rem;background:#192128}
-  pre{margin:1rem 0;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:.65rem;background:#0e1419;color:#c5f8e3;line-height:1.5}
-  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.94em}
+  .meta,.lede{color:var(--iv-muted)}.meta{display:flex;flex-wrap:wrap;gap:.7rem;font-size:.9rem}
+  .language{color:var(--iv-accent)}.lede{font-size:1.1rem}
+  article{min-width:0;margin-bottom:1rem;padding:clamp(1rem,4vw,2rem);border:1px solid var(--iv-line);border-radius:var(--iv-radius-panel);background:var(--iv-panel)}
+  pre{margin:1rem 0;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:var(--iv-radius-control);background:#0e191b;color:#c5f8e3;line-height:1.5}
+  code{font-family:var(--iv-mono);font-size:.94em}
  </style>
 </head>
 <body>

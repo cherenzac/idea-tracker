@@ -1,0 +1,80 @@
+/* IdeaVision foundations. Project CSS owns layout, illustration and local accents. */
+:root {
+  --iv-bg: #eeeae0;
+  --iv-paper: #f9f6ee;
+  --iv-panel: #fffdf8;
+  --iv-ink: #28322f;
+  --iv-muted: #515c55;
+  --iv-line: #d0ccc0;
+  --iv-control-border: #758679;
+  --iv-accent: #315c4d;
+  --iv-accent-hover: #234638;
+  --iv-accent-soft: #e6ede4;
+  --iv-on-accent: #fffdf8;
+  --iv-focus: #245c4d;
+  --iv-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --iv-display: Georgia, "Times New Roman", serif;
+  --iv-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --iv-space-1: .5rem;
+  --iv-space-2: .75rem;
+  --iv-space-3: 1rem;
+  --iv-space-4: 1.5rem;
+  --iv-radius-control: .5rem;
+  --iv-radius-panel: .875rem;
+  --iv-target: 44px;
+}
+
+:root[data-iv-theme="dark"] {
+  --iv-bg: #141d20;
+  --iv-paper: #1a2528;
+  --iv-panel: #223033;
+  --iv-ink: #f1efe5;
+  --iv-muted: #bdc9c0;
+  --iv-line: #485b58;
+  --iv-control-border: #81978c;
+  --iv-accent: #add5bf;
+  --iv-accent-hover: #cae5d4;
+  --iv-accent-soft: #2d413d;
+  --iv-on-accent: #162621;
+  --iv-focus: #f6dd96;
+}
+
+/* Opt-in system primitives; no component assumes a particular project layout. */
+.iv-display {
+  font-family: var(--iv-display);
+  font-weight: 600;
+  letter-spacing: -.038em;
+  text-wrap: balance;
+}
+
+.iv-stack > * + * { margin-block-start: var(--iv-stack-gap, var(--iv-space-3)); }
+.iv-cluster { display: flex; flex-wrap: wrap; gap: var(--iv-space-1) var(--iv-space-2); align-items: center; }
+.iv-panel {
+  min-inline-size: 0;
+  padding: var(--iv-space-4);
+  background: var(--iv-panel);
+  border: 1px solid var(--iv-line);
+  border-radius: var(--iv-radius-panel);
+}
+
+.iv-control {
+  min-block-size: var(--iv-target);
+  border-radius: var(--iv-radius-control);
+  font: inherit;
+}
+
+.iv-accent-button {
+  background: var(--iv-accent);
+  color: var(--iv-on-accent);
+  border: 1px solid var(--iv-accent);
+  padding-inline: var(--iv-space-3);
+}
+.iv-accent-button:hover { background: var(--iv-accent-hover); }
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--iv-focus);
+  outline-offset: 4px;
+}
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary):focus-visible { outline-color: Highlight; }
+}

@@ -332,3 +332,25 @@ Run `node test-vote-workshop.js` for exact examples, limiting cases, input updat
 ### See where matching sparks are
 
 Each category button now shows how many concepts match the current search, build filters, and saved-only setting before applying the category. A zero-count category stays available and explains how to find matches elsewhere; choosing it never clears the other filters. Counts cover all pages, update when an idea is saved or unsaved, and do not write to storage. **Two Judges, One Deck** is an idea for comparing agreement on invented labels with chance agreement, not a working evaluator or a measure of accuracy.
+
+### Shared visual foundations
+
+IdeaVision keeps its retro TV, each project's layout, and the two dark reading
+views. The shared `design.css` holds color, type, spacing, radius and focus
+tokens. Load it before project CSS. Use `data-iv-theme="dark"` on `html` for
+a dark page, then keep local art and meaningful accents in that project's CSS.
+Use the `iv-display`, `iv-stack`, `iv-cluster`, `iv-panel` and `iv-control`
+primitives when they fit rather than reshaping every screen into a card.
+
+The visual reference pass sampled 199 distinct site domains across 20 public
+[A1 Gallery](https://www.a1.gallery/) category and type indexes. The gallery
+descriptions favored clear typography and neutral surfaces more often than
+purple accents; the sample is curated and does not establish how the sites
+were made. For IdeaVision the practical rule is simple: paper and ink for
+reading, green for action, and the project's own details for personality.
+Use system fonts, real headings and visible focus rather than decorative
+effects or a new dependency.
+
+Run `node test-design.js` to check route coverage, token contrast and versioned
+CSS links. If a fingerprinted stylesheet changes, update its `?v=` query to the
+first 12 characters of that file's SHA-256.
