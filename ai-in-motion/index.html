@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="A field guide to AI systems, one short GIF at a time.">
   <title>AI in Motion | IdeaVision</title>
@@ -19,7 +22,7 @@
   <section aria-labelledby="channel-guide">
     <div class="guide"><h2 id="channel-guide">Choose a concept</h2><span>VOL. 01 / DEC 2026</span></div>
   <!-- NEXT CONCEPT: add an original .gif in clips/ and a matching lowercase slug below. -->
-  <details class="concept" id="agent-harness" name="concept" style="--accent:#79efd0" open>
+  <details class="concept" id="agent-harness" name="concept" open>
     <summary><span class="num">01</span><span><strong>Agent harness</strong><small>A model can ask. The harness decides what it can do.</small></span></summary>
     <div class="body">
       <p class="story">The model asks to email a draft. The harness sees draft-only permission and blocks the send. A good harness checks permissions outside the model, at the point where the side effect would happen.</p>
@@ -32,7 +35,7 @@
       <a class="source" href="https://openai.github.io/openai-agents-python/guardrails/">Read about tool guardrails ↗</a>
     </div>
   </details>
-  <details class="concept" id="coding-harness" name="concept" style="--accent:#ffc693">
+  <details class="concept" id="coding-harness" name="concept">
     <summary><span class="num">02</span><span><strong>Coding harness</strong><small>A patch is a proposal, not a release.</small></span></summary>
     <div class="body">
       <p class="story">A coding agent edits a working copy. A regression test fails, so the harness keeps that patch out of the merge path and gives the agent the failure to work from.</p>
@@ -45,7 +48,7 @@
       <a class="source" href="https://openai.com/index/harness-engineering/">Read about harness engineering ↗</a>
     </div>
   </details>
-  <details class="concept" id="loop-engineering" name="concept" style="--accent:#cebaff">
+  <details class="concept" id="loop-engineering" name="concept">
     <summary><span class="num">03</span><span><strong>Loop engineering</strong><small>Decide when the agent should try again, and when it should quit.</small></span></summary>
     <div class="body">
       <p class="story">A support agent drafts an answer and checks every claim against the source. If a claim still lacks evidence when the retry budget runs out, the loop hands the work to a person.</p>

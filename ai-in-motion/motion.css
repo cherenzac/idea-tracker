@@ -40,3 +40,6 @@ button{border:0;border-radius:.45rem;background:var(--accent);color:#0b131d;font
 footer{border-top:1px solid var(--edge);margin-top:2.5rem;padding-top:1rem;color:var(--muted);font-size:.9rem}
 @media(max-width:440px){.steps{grid-template-columns:1fr}.steps li::before{display:inline;margin-right:.6rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+#agent-harness{--accent:#79efd0}
+#coding-harness{--accent:#ffc693}
+#loop-engineering{--accent:#cebaff}
