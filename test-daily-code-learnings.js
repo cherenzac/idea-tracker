@@ -73,3 +73,14 @@ async function exercise(order, sameQuery) {
   assert.equal(1000 - 200, 800);
   console.log('December 8 published JavaScript snippet, response orders, and worked-example links passed');
 })().catch(err => { console.error(err); process.exitCode = 1; });
+
+const go = cards.find(([, date]) => date === '2026-12-10');
+assert.ok(go, 'December 10 lesson');
+assert.match(go[2], /context\.WithTimeout\(parent, 250\*time\.Millisecond\)\s+defer cancel\(\)/);
+assert.match(go[2], /href="\.\.\/daily-insights\/#deadline-budget-example"/);
+assert.match(insightPage, /href="#deadline-budget-example"/);
+assert.match(insightPage, /id="deadline-budget-example" aria-labelledby="deadline-budget-heading"/);
+assert.match(insightPage, /href="\.\.\/daily-code-learnings\/#2026-12-10-go"/);
+assert.deepEqual(require('./daily-insights/insights.js').filter(entry => entry.date === '2026-12-10').map(entry => entry.id),
+  ['2026-12-10-retries-spend-the-same-clock']);
+console.log('December 10 timeout example, cross-links, and unique date passed');

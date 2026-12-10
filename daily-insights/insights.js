@@ -338,6 +338,14 @@
    summary: 'Run a case alone, then run it after an unrelated case using the same worker. If the answer or tool trace changes, check what survived between runs: cached results, scratch state, or a tool client. Compare only cases that are supposed to start fresh.',
    topics: ['AI', 'Agent harnesses'],
    kind: 'original'
+  },
+  {
+   id: '2026-12-10-retries-spend-the-same-clock',
+   date: '2026-12-10',
+   title: 'Retries spend the same clock',
+   summary: 'Give a request one deadline and pass it down. A per-tool timeout can shorten that deadline, but a retry should not restart it. Measure time spent waiting for a worker as well as time spent in the tool, and test the response when no time is left.',
+   topics: ['MCP', 'Agent harnesses'],
+   kind: 'original'
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;

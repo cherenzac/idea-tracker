@@ -31,6 +31,8 @@
    <details class="worked-index">
     <summary>Jump to a worked example</summary>
     <ul>
+     <li><a href="#deadline-budget-example">December 10: a retry shares the original deadline</a></li>
+     <li><a href="#fresh-run-example">December 9: replay a case after an unrelated run</a></li>
      <li><a href="#stale-time-example">December 8: measure stale results after a correction</a></li>
      <li><a href="#stop-timing-example">December 7: test what Stop actually prevents</a></li>
      <li><a href="#unanimous-pass-audit">December 5: audit the cases both judges pass</a></li>
@@ -203,9 +205,15 @@
    <p>Do the same check in reverse order. A difference narrows the investigation; it doesn’t prove the cause by itself. For a system that deliberately remembers earlier turns, verify that memory in a separate multi-turn test.</p>
    <p><a href="#insight-2026-12-09-replay-with-a-fresh-run">Back to the December 9 insight</a> · <a href="../daily-code-learnings/#2026-12-09-python">See the Python run-state example</a></p>
   </section>
+  <section class="editorial-note" id="deadline-budget-example" aria-labelledby="deadline-budget-heading">
+   <h2 id="deadline-budget-heading">Worked example: the retry has 60 ms left</h2>
+   <p>A fictional search has a 500 ms budget. It waits 190 ms for a worker, then a tool times out after its 250 ms allowance. At 440 ms, a retry has at most 60 ms left. Starting a fresh 250 ms clock would allow the request to run until 690 ms.</p>
+   <p>For a read-only tool, test both a retry that fits and a case where the budget is already gone. Check whether the adapter propagates the deadline and whether the interface labels incomplete results as partial. These timings are illustrative; pick production limits using measured queue and tool times.</p>
+   <p><a href="#insight-2026-12-10-retries-spend-the-same-clock">Back to the December 10 insight</a> · <a href="../daily-code-learnings/#2026-12-10-go">See how Go passes the deadline down</a></p>
+  </section>
   <footer class="editorial-note"><p><strong>A small editorial notebook.</strong> Short, dated notes about building AI systems. Original thoughts are labeled; public-source inspiration includes a direct source link. These are design perspectives, not claims that a feature has been built.</p><p>No account, tracking or uploads. This page does not read private conversations, connect to X or update itself. New entries appear when a site update is published.</p><a href="../#project=ideas">Back to IdeaVision ↗</a></footer>
  </main>
- <script src="insights.js?v=20261209"></script>
+ <script src="insights.js?v=20261210"></script>
  <script src="insights-app.js?v=20261124"></script>
 </body>
 </html>

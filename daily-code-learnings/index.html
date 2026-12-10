@@ -30,6 +30,14 @@
   </header>
   <section aria-label="Daily examples">
    <!-- NEW ENTRIES: insert one article below this marker; newest Pacific date first. -->
+   <article id="2026-12-10-go">
+    <div class="meta"><time datetime="2026-12-10">December 10, 2026</time><span class="language">Go</span></div>
+    <h2>Give a tool a shorter clock, not a fresh one</h2>
+    <pre><code class="language-go">ctx, cancel := context.WithTimeout(parent, 250*time.Millisecond)
+defer cancel()</code></pre>
+    <p>Use this inside a function that receives the request’s parent context. Pass the new <code>ctx</code> to the tool or client. The call gets at most 250 ms, and less if the parent expires sooner. <code>cancel()</code> cleans up resources when the function returns. The client still has to honor cancellation.</p>
+    <a href="https://pkg.go.dev/context#WithTimeout">Go standard library: <code>context.WithTimeout</code></a> · <a href="../daily-insights/#deadline-budget-example">See the retry budget</a>
+   </article>
    <article id="2026-12-09-python">
     <div class="meta"><time datetime="2026-12-09">December 9, 2026</time><span class="language">Python</span></div>
     <h2>Give each run its own set</h2>
