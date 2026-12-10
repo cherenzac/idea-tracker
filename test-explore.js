@@ -1,21 +1,21 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const data=require('./explore-data'),api=require('./explore');
-assert.equal(data.length,69);assert.equal(new Set(data.map(p=>p.id)).size,69);assert.equal(new Set(data.map(p=>p.title)).size,69);
+assert.equal(data.length,70);assert.equal(new Set(data.map(p=>p.id)).size,70);assert.equal(new Set(data.map(p=>p.title)).size,70);
 for(const p of data){assert.equal(p.status,'Idea');assert(api.safeSource(p.sourceUrl));assert(['Beginner','Intermediate','Advanced'].includes(p.difficulty));for(const k of ['title','description','category','buildTime','sourceLabel'])assert(p[k]);}
-assert.equal(api.filterIdeas(data,'','all','all',[],false).length,69);
+assert.equal(api.filterIdeas(data,'','all','all',[],false).length,70);
 assert.equal(api.filterIdeas(data,'no-matching-project-here','all','all',[],false).length,0);
-assert.equal(api.filterIdeas(data,'','AI & Agents','all',[],false).length,29);
+assert.equal(api.filterIdeas(data,'','AI & Agents','all',[],false).length,30);
 assert.equal(api.filterIdeas(data,'','all','all',[data[0].id],true)[0],data[0]);
 assert.deepEqual(api.cleanSaved([data[0].id,data[0].id,'not-real'],data),[data[0].id]);
 assert.equal(api.safeSource('javascript:alert(1)'),false);assert.equal(api.safeSource('https://user:pass@example.com'),false);
 class Element{constructor(owner){this.owner=owner;this.children=[];this.listeners={};this.attrs={};this.value='';this.checked=false;this.disabled=false;this.dataset={};this.textContent='';}append(...children){this.children.push(...children);}replaceChildren(...children){this.children=children;}setAttribute(k,v){this.attrs[k]=v;}addEventListener(k,f){this.listeners[k]=f;}querySelectorAll(){return this.children;}fire(k){if(!this.disabled)this.listeners[k]?.();}focus(){this.owner.activeElement=this;}}
 function run(broken=false,random=Math.random){const els={};const doc={activeElement:null};const get=id=>els[id]??=new Element(doc);get('explore-level').value='all';get('explore-time').value='all';get('explore-sort').value='catalog';const values={};const context={window:{IdeaVisionExplore:data},document:Object.assign(doc,{getElementById:get,createElement:()=>new Element(doc)}),URL,Math:{random,max:Math.max,ceil:Math.ceil,min:Math.min,floor:Math.floor},localStorage:{getItem:()=>null,setItem:(k,v)=>{if(broken)throw Error('blocked');values[k]=v;}}};vm.runInNewContext(fs.readFileSync('./explore.js','utf8'),context);return{els,get,values,doc};}
-const {get,values}=run();assert.equal(get('explore-grid').children.length,12);assert(get('explore-count').textContent.startsWith('69 of 69'));
+const {get,values}=run();assert.equal(get('explore-grid').children.length,12);assert(get('explore-count').textContent.startsWith('70 of 70'));
 get('explore-next').fire('click');assert.equal(get('explore-page').textContent,'Page 2 of 6');
 get('explore-grid').children[0].children[4].children[0].fire('click');assert.equal(JSON.parse(values['ideavision.saved-sparks.v1']).length,1);
 get('explore-saved').checked=true;get('explore-saved').fire('change');assert.equal(get('explore-grid').children.length,1);get('explore-grid').children[0].children[4].children[0].fire('click');assert.equal(get('explore-surprise').disabled,true);
-get('explore-clear').fire('click');assert.equal(get('explore-grid').children.length,12);get('explore-surprise').fire('click');assert.equal(get('explore-search').value,'');assert.match(get('explore-count').textContent,/^69 of 69/);get('explore-clear').fire('click');
+get('explore-clear').fire('click');assert.equal(get('explore-grid').children.length,12);get('explore-surprise').fire('click');assert.equal(get('explore-search').value,'');assert.match(get('explore-count').textContent,/^70 of 70/);get('explore-clear').fire('click');
 get('explore-categories').children[1].fire('click');assert.equal(get('explore-grid').children.length,12);get('explore-next').fire('click');assert.equal(get('explore-grid').children.length,12);
 const b=run(true);b.get('explore-grid').children[0].children[4].children[0].fire('click');assert(b.get('explore-message').textContent.includes('could not be saved'));
 const k=run();
@@ -30,7 +30,7 @@ assert.equal(saveAt().attrs['aria-pressed'],'true');
 k.get('explore-saved').checked=true;k.get('explore-saved').fire('change');
 saveAt().focus();saveAt().fire('click');
 assert.equal(k.doc.activeElement,k.get('explore-count'),'removing the only visible favorite keeps focus in results');
-assert.equal(k.get('explore-count').textContent,'0 of 69 concepts');
+assert.equal(k.get('explore-count').textContent,'0 of 70 concepts');
 k.get('explore-clear').fire('click');
 for(let i=0;i<5;i++)k.get('explore-next').fire('click');
 assert.equal(k.get('explore-page').textContent,'Page 6 of 6');
@@ -66,7 +66,7 @@ sg('explore-clear').fire('click');
 sg('explore-surprise').fire('click');
 assert.equal(sg('explore-page').textContent,'Page 6 of 6');
 assert.equal(surprise.doc.activeElement.textContent,data.at(-1).title);
-assert.match(sg('explore-count').textContent,/^69 of 69/);
+assert.match(sg('explore-count').textContent,/^70 of 70/);
 
 
 const draws=data.slice(0,5);
@@ -89,7 +89,7 @@ for(const rng of [()=>0,()=>0.9999]){
 
 const progress=run(false,()=>0);
 const pg=progress.get;
-assert.match(pg('explore-surprise-progress').textContent,/^69 of 69/);
+assert.match(pg('explore-surprise-progress').textContent,/^70 of 70/);
 pg('explore-search').value='One Stamp Only';pg('explore-search').fire('input');
 assert.match(pg('explore-surprise-progress').textContent,/^1 of 1/);
 pg('explore-surprise').fire('click');
@@ -99,7 +99,7 @@ pg('explore-search').value='no matching project here';pg('explore-search').fire(
 assert.equal(pg('explore-surprise-progress').textContent,'');
 assert.equal(pg('explore-surprise-progress').hidden,true);
 pg('explore-clear').fire('click');
-assert.match(pg('explore-surprise-progress').textContent,/^69 of 69/);
+assert.match(pg('explore-surprise-progress').textContent,/^70 of 70/);
 assert.deepEqual(progress.values,{});
 assert.match(fs.readFileSync('./index.html','utf8'),/id="explore-surprise"[^>]*aria-describedby="explore-surprise-progress"/);
 
@@ -120,7 +120,7 @@ tt('explore-saved').checked=true;tt('explore-saved').fire('change');
 assert.equal(tt('explore-surprise').disabled,true);
 tt('explore-clear').fire('click');
 assert.equal(tt('explore-time').value,'all');
-assert.match(tt('explore-count').textContent,/^69 of 69/);
+assert.match(tt('explore-count').textContent,/^70 of 70/);
 assert.deepEqual(time.values,{});
 assert.match(fs.readFileSync('./index.html','utf8'),/<label>Build time<select id="explore-time">/);
 const sorted=run(false,()=>0.9999), ss=sorted.get;
@@ -151,8 +151,8 @@ const facets=run(), fx=facets.get;
 const facetButtons=fx('explore-categories').children;
 const [allButton,aiButton]=facetButtons;
 const otherButton=facetButtons.find(b=>!b.textContent.startsWith('All sparks')&&!b.textContent.startsWith('AI & Agents'));
-assert.equal(allButton.textContent,'All sparks (69)');
-assert.equal(aiButton.textContent,'AI & Agents (29)');
+assert.equal(allButton.textContent,'All sparks (70)');
+assert.equal(aiButton.textContent,'AI & Agents (30)');
 fx('explore-search').value='Two Judges, One Deck'; fx('explore-search').fire('input');
 assert.equal(allButton.textContent,'All sparks (1)');
 assert.equal(aiButton.textContent,'AI & Agents (1)');
@@ -160,7 +160,7 @@ assert.match(otherButton.textContent,/\(0\)$/);
 otherButton.focus(); otherButton.fire('click');
 assert.equal(otherButton.attrs['aria-pressed'],'true');
 assert.equal(facets.doc.activeElement,otherButton,'zero-count buttons remain navigable');
-assert.equal(fx('explore-count').textContent,'0 of 69 concepts');
+assert.equal(fx('explore-count').textContent,'0 of 70 concepts');
 assert.match(fx('explore-grid').children[0].children[0].textContent,/Choose a category with matches/);
 const recovery=fx('explore-grid').children[0].children[1];
 assert.equal(recovery.textContent,'Search all categories');
@@ -192,7 +192,7 @@ facetSave=fx('explore-grid').children[0].children[4].children[0]; facetSave.fire
 assert.equal(aiButton.textContent,'AI & Agents (0)');
 assert.equal(allButton.textContent,'All sparks (0)');
 fx('explore-clear').fire('click');
-assert.equal(allButton.textContent,'All sparks (69)');
+assert.equal(allButton.textContent,'All sparks (70)');
 assert.equal(allButton.attrs['aria-pressed'],'true');
 assert.equal(fx('explore-categories').children[1],aiButton,'category controls retain DOM identity');
 assert.match(fs.readFileSync('./index.html','utf8'),/aria-describedby="explore-category-help"/);
@@ -211,12 +211,12 @@ assert.deepEqual(phraseMatches('"quiet clock failure"'),[]);
 const phraseUi=run(), pu=phraseUi.get;
 pu('explore-search').value='"quiet failure" intermediate';
 pu('explore-search').fire('input');
-assert.equal(pu('explore-count').textContent,'1 of 69 concepts · showing 1–1');
+assert.equal(pu('explore-count').textContent,'1 of 70 concepts · showing 1–1');
 assert.equal(pu('explore-grid').children[0].children[1].textContent,'Quiet Failure Clock');
 assert.equal(pu('explore-categories').children[1].textContent,'AI & Agents (1)');
 assert.deepEqual(phraseUi.values,{},'phrase search does not write storage');
 assert.match(fs.readFileSync('./index.html','utf8'),/id="explore-search"[^>]*aria-describedby="explore-search-help"/);
-console.log('PASS: 69 sourced concepts, combined filters, build-time constraint, surprise, paging, favorites, facet counts, focus and storage failures.');
+console.log('PASS: 70 sourced concepts, combined filters, build-time constraint, surprise, paging, favorites, facet counts, focus and storage failures.');
 
 const newestUi=run(), nu=newestUi.get;
 const originalIds=data.map(p=>p.id);
@@ -226,9 +226,9 @@ nu('explore-next').fire('click');
 nu('explore-sort').value='newest';
 nu('explore-sort').fire('change');
 assert.equal(nu('explore-page').textContent,'Page 1 of 6');
-assert.equal(nu('explore-grid').children[0].children[1].textContent,'One More Clue');
+assert.equal(nu('explore-grid').children[0].children[1].textContent,'Second Look Budget');
 nu('explore-search').value='"score reversal"';nu('explore-search').fire('input');
-assert.equal(nu('explore-count').textContent,'1 of 69 concepts · showing 1–1');
+assert.equal(nu('explore-count').textContent,'1 of 70 concepts · showing 1–1');
 assert.deepEqual(newestUi.values,{},'view sorting does not write storage');
 assert(9/10>72/90 && 32/80>3/10 && (9+32)/(10+80)<(72+3)/(90+10));
 assert.match(fs.readFileSync('./index.html','utf8'),/<option value="newest">Newest added first<\/option>/);
@@ -237,3 +237,9 @@ console.log('PASS: newest sort, filtering, non-mutation and synthetic score reve
 const hintIdea=api.filterIdeas(data,'"one more clue"','AI & Agents','Beginner',[],false,'An evening');
 assert.deepEqual(hintIdea.map(p=>[p.id,p.status]),[['explore-69','Idea']]);
 assert.match(hintIdea[0].description,/correct answer into a miss/);
+
+// The nightly entry stays a catalog idea, with no extra local state or runtime.
+const reviewIdea=api.filterIdeas(data,'"second look budget"','AI & Agents','Beginner',[],false,'An evening');
+assert.deepEqual(reviewIdea.map(p=>[p.id,p.status]),[['explore-70','Idea']]);
+assert.match(reviewIdea[0].description,/wrong answers among those cards, and reviews used/);
+assert.match(fs.readFileSync('./index.html','utf8'),/explore-data[.]js[?]v=20261209-second-look/);

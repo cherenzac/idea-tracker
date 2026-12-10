@@ -759,5 +759,16 @@
     "sourceLabel": "Building resource: CheckList on directional tests",
     "sourceUrl": "https://aclanthology.org/2020.acl-main.442/",
     "status": "Idea"
+  },
+  {
+    "id": "explore-70",
+    "title": "Second Look Budget",
+    "category": "AI & Agents",
+    "description": "Give a pretend sorting helper ten illustrated cards with made-up confidence scores. It can ask for a second look on just two cards. Compare reviewing the two lowest scores with reviewing two picked at random. Count cards the helper finished alone, wrong answers among those cards, and reviews used. A small deck can show the trade-off, not prove that the scores are reliable.",
+    "difficulty": "Beginner",
+    "buildTime": "An evening",
+    "sourceLabel": "Building resource: Geifman and El-Yaniv on selective classification",
+    "sourceUrl": "https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);
