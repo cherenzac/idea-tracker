@@ -89,7 +89,8 @@
    const top=node('div','spark-top');top.append(node('span','spark-number',String(items.indexOf(p)+1).padStart(2,'0')),node('span','spark-category',p.category));
    const title=node('h2','',p.title),description=node('p','spark-description',p.description),meta=node('p','spark-meta',p.difficulty+' · '+p.buildTime);
    if(p.id===featuredId){title.setAttribute('tabindex','-1');title.className='spark-featured';featuredHeading=title;}
-   const actions=node('div','spark-actions'),save=node('button','spark-save',saved.includes(p.id)?'♥ Saved':'♡ Save');save.type='button';save.setAttribute('aria-label',(saved.includes(p.id)?'Unsave ':'Save ')+p.title);save.setAttribute('aria-pressed',String(saved.includes(p.id)));save.addEventListener('click',()=>{const restoreFocus=document.activeElement===save;saved=saved.includes(p.id)?saved.filter(id=>id!==p.id):[...saved,p.id];remember();render(restoreFocus?p.id:undefined);});
+   // Keep the toggle's accessible name stable; aria-pressed announces the saved state.
+   const actions=node('div','spark-actions'),save=node('button','spark-save',saved.includes(p.id)?'♥ Saved':'♡ Save');save.type='button';save.setAttribute('aria-label','Save '+p.title);save.setAttribute('aria-pressed',String(saved.includes(p.id)));save.addEventListener('click',()=>{const restoreFocus=document.activeElement===save;saved=saved.includes(p.id)?saved.filter(id=>id!==p.id):[...saved,p.id];remember();render(restoreFocus?p.id:undefined);});
    if(p.id===focusedSaveId)saveFocus=save;
    actions.append(save);if(safeSource(p.sourceUrl)){const link=node('a','',p.sourceLabel+' ↗');link.href=p.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','Inspiration for '+p.title+': '+p.sourceLabel+' (opens a new tab)');actions.append(link);}
    card.append(top,title,description,meta,actions);el('explore-grid').append(card);

@@ -770,5 +770,16 @@
     "sourceLabel": "Building resource: Geifman and El-Yaniv on selective classification",
     "sourceUrl": "https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html",
     "status": "Idea"
+  },
+  {
+    "id": "explore-71",
+    "title": "The Slowest Story",
+    "category": "AI & Agents",
+    "description": "Imagine two batches of ten story-helper requests. All ten in Batch A finish in 3 seconds. Eight in Batch B finish in 1 second and two take 11 seconds. Both average 3 seconds. With a 5-second deadline, count late requests in each batch, then sort the times and compare the ninth result. Use the made-up timings to see what the average hides; ten requests cannot establish a real production percentile.",
+    "difficulty": "Beginner",
+    "buildTime": "An evening",
+    "sourceLabel": "Building resource: Google SRE on latency distributions",
+    "sourceUrl": "https://sre.google/workbook/monitoring/",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);
