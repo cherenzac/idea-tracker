@@ -346,6 +346,14 @@
    summary: 'Give a request one deadline and pass it down. A per-tool timeout can shorten that deadline, but a retry should not restart it. Measure time spent waiting for a worker as well as time spent in the tool, and test the response when no time is left.',
    topics: ['MCP', 'Agent harnesses'],
    kind: 'original'
+  },
+  {
+   id: '2026-12-11-hold-the-case-mix-fixed',
+   date: '2026-12-11',
+   title: 'Hold the case mix fixed',
+   summary: 'An agent can get better at both simple lookups and complex investigations while its overall pass rate falls. Compare the same tasks, or weight each task type the same way for both versions. Keep the live pass rate too: it tells you what users actually experienced.',
+   topics: ['AI', 'Agent harnesses'],
+   kind: 'original'
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;

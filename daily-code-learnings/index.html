@@ -30,6 +30,15 @@
   </header>
   <section aria-label="Daily examples">
    <!-- NEW ENTRIES: insert one article below this marker; newest Pacific date first. -->
+   <article id="2026-12-11-sql">
+    <div class="meta"><time datetime="2026-12-11">December 11, 2026</time><span class="language">SQL (SQLite)</span></div>
+    <h2>Compare pass rates by task type</h2>
+    <pre><code class="language-sql">SELECT release_id, case_type, COUNT(*) AS n, 1.0 * SUM(passed) / COUNT(*) AS pass_rate
+FROM eval_cases
+GROUP BY release_id, case_type;</code></pre>
+    <p>Start with one row per planned case per release and a non-null <code>passed</code> flag of 0 or 1. This query gives you the rate and the denominator for each task type, so a flood of easy cases can’t hide a weak slice. It won’t show a task type with no rows. Check for missing slices and choose the same weights before comparing releases.</p>
+    <a href="https://www.sqlite.org/lang_aggfunc.html">SQLite docs: aggregate functions</a> · <a href="../daily-insights/#case-mix-example">See how the traffic mix flips the result</a>
+   </article>
    <article id="2026-12-10-go">
     <div class="meta"><time datetime="2026-12-10">December 10, 2026</time><span class="language">Go</span></div>
     <h2>Give a tool a shorter clock, not a fresh one</h2>

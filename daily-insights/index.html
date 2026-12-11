@@ -31,6 +31,7 @@
    <details class="worked-index">
     <summary>Jump to a worked example</summary>
     <ul>
+     <li><a href="#case-mix-example">December 11: better on both tasks, worse overall</a></li>
      <li><a href="#deadline-budget-example">December 10: a retry shares the original deadline</a></li>
      <li><a href="#fresh-run-example">December 9: replay a case after an unrelated run</a></li>
      <li><a href="#stale-time-example">December 8: measure stale results after a correction</a></li>
@@ -211,9 +212,19 @@
    <p>For a read-only tool, test both a retry that fits and a case where the budget is already gone. Check whether the adapter propagates the deadline and whether the interface labels incomplete results as partial. These timings are illustrative; pick production limits using measured queue and tool times.</p>
    <p><a href="#insight-2026-12-10-retries-spend-the-same-clock">Back to the December 10 insight</a> · <a href="../daily-code-learnings/#2026-12-10-go">See how Go passes the deadline down</a></p>
   </section>
+  <section class="editorial-note" id="case-mix-example" aria-labelledby="case-mix-heading">
+   <h2 id="case-mix-heading">Worked example: better on both tasks, worse overall</h2>
+   <p>Take two fictional releases of an agent that handles simple lookups and complex investigations.</p>
+   <ul>
+    <li><strong>Release A:</strong> 90/100 lookups pass and 4/10 investigations pass. Overall: 94/110, or 85.5%.</li>
+    <li><strong>Release B:</strong> 10/10 lookups pass and 50/100 investigations pass. Overall: 60/110, or 54.5%.</li>
+   </ul>
+   <p>With a fixed 50/50 mix, A scores (90% + 40%) / 2 = 65% and B scores (100% + 50%) / 2 = 75%. The pooled rate fell because B handled more investigations. For a release decision, replay the same held-out cases and report the denominators: a perfect 10-case slice is weak evidence on its own.</p>
+   <p><a href="#insight-2026-12-11-hold-the-case-mix-fixed">Back to the December 11 insight</a> · <a href="../daily-code-learnings/#2026-12-11-sql">See the SQL slice query</a></p>
+  </section>
   <footer class="editorial-note"><p><strong>A small editorial notebook.</strong> Short, dated notes about building AI systems. Original thoughts are labeled; public-source inspiration includes a direct source link. These are design perspectives, not claims that a feature has been built.</p><p>No account, tracking or uploads. This page does not read private conversations, connect to X or update itself. New entries appear when a site update is published.</p><a href="../#project=ideas">Back to IdeaVision ↗</a></footer>
  </main>
- <script src="insights.js?v=20261210"></script>
+ <script src="insights.js?v=20261211"></script>
  <script src="insights-app.js?v=20261124"></script>
 </body>
 </html>
