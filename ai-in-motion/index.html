@@ -59,6 +59,19 @@
       <a class="source" href="https://www.anthropic.com/research/building-effective-agents">Read about evaluator–optimizer loops ↗</a>
     </div>
   </details>
+  <details class="concept" id="context-compaction" name="concept" style="--accent:#a9dcff" data-published="2026-12-11">
+    <summary><span class="num">04</span><span><strong>Context compaction</strong><small>Pack the notes. Keep the receipt.</small></span></summary>
+    <div class="body">
+      <p class="story">A workshop helper comes back to a long chat. A smaller context lets it pick up the plan. Before booking the room again, it checks the reservations list. The room is already booked.</p>
+      <figure class="scene">
+        <ol class="steps" aria-label="Context compaction in three steps"><li>Start with a long thread</li><li>Carry a smaller context</li><li>Check the booking record</li></ol>
+        <img data-gif="context-compaction" alt="" width="720" height="360" hidden>
+        <figcaption><button type="button" hidden>Play GIF</button><span>Three frames · silent</span></figcaption>
+      </figure>
+      <p class="limit"><strong>What it doesn’t solve.</strong> Compaction carries context forward. It can’t confirm an action. If the booking system can’t tell you what happened, leave the result unknown instead of trying again blindly.</p>
+      <a class="source" href="https://developers.openai.com/api/docs/guides/compaction">Read the Responses API compaction guide ↗</a>
+    </div>
+  </details>
   </section>
   <footer>Made for curious builders · <a href="../daily-code-learnings/">Try Daily Code Learnings →</a></footer>
 </main>

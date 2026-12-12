@@ -781,5 +781,16 @@
     "sourceLabel": "Building resource: Google SRE on latency distributions",
     "sourceUrl": "https://sre.google/workbook/monitoring/",
     "status": "Idea"
+  },
+  {
+    "id": "explore-72",
+    "title": "The Quiet Room Test",
+    "category": "AI & Agents",
+    "description": "Write six short pretend workshop plans. Put a must-have detail, like a quiet room, near the start of each plan. Pretend the chat gets shorter and compare two helpers: one guesses from the shortened chat, and one looks up the original plan before choosing. Keep the same six plans and count missed details and extra lookups. This is a paper test, not a claim about how any model compacts context.",
+    "difficulty": "Beginner",
+    "buildTime": "An evening",
+    "sourceLabel": "Building resource: OpenAI Responses compaction guide",
+    "sourceUrl": "https://developers.openai.com/api/docs/guides/compaction",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);

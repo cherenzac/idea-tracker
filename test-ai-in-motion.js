@@ -19,6 +19,8 @@ for (const slug of slugs) {
   assert.match(html, new RegExp('<img data-gif="' + slug + '" alt="" width="720" height="360" hidden>'));
   assert.equal(fs.readFileSync(path.join(__dirname, "ai-in-motion/clips", slug + ".gif")).toString("ascii", 0, 6), "GIF89a");
 }
+assert.match(html, /id="context-compaction"[^>]+data-published="2026-12-11"/);
+assert.match(html, /Check the booking record/);
 const hooks = () => ({listeners: {}, addEventListener(k, fn) { this.listeners[k] = fn; }, fire(k) { this.listeners[k]?.(); }});
 const cards = slugs.map((gif) => {
   const image = Object.assign(hooks(), {hidden: true, dataset: {gif}, removeAttribute(key) { delete this[key]; }});
@@ -57,4 +59,13 @@ cards[1].button.fire("click");
 document.hidden = true;
 document.fire("visibilitychange");
 assert.ok(cards[1].image.hidden && !cards[1].image.src, "stop when page goes into the background");
+window.location.hash = "#context-compaction";
+window.fire("hashchange");
+const compaction = cards[slugs.indexOf("context-compaction")];
+assert.ok(compaction.open && compaction.image.hidden && !compaction.image.src);
+compaction.button.fire("click");
+assert.equal(compaction.image.src, "clips/context-compaction.gif");
+compaction.open = false;
+compaction.fire("toggle");
+assert.ok(compaction.image.hidden && !compaction.image.src);
 console.log("AI in Motion: project links, GIF headers, deep link, opt-in playback, and stop controls passed.");
