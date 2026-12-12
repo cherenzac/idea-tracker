@@ -354,6 +354,14 @@
    summary: 'An agent can get better at both simple lookups and complex investigations while its overall pass rate falls. Compare the same tasks, or weight each task type the same way for both versions. Keep the live pass rate too: it tells you what users actually experienced.',
    topics: ['AI', 'Agent harnesses'],
    kind: 'original'
+  },
+  {
+   id: '2026-12-12-record-the-rule-that-ran',
+   date: '2026-12-12',
+   title: 'Record the rule that ran',
+   summary: 'Put the policy version on every consequential tool decision. When an agent changes its behavior after a release, replay the same input against both rules before blaming the model. A receipt should record the version the decision service actually evaluated, not the version the caller expected.',
+   topics: ['Agent governance', 'Agent harnesses'],
+   kind: 'original'
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;

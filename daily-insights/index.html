@@ -31,6 +31,7 @@
    <details class="worked-index">
     <summary>Jump to a worked example</summary>
     <ul>
+     <li><a href="#policy-version-example">December 12: same request, different approval rule</a></li>
      <li><a href="#case-mix-example">December 11: better on both tasks, worse overall</a></li>
      <li><a href="#deadline-budget-example">December 10: a retry shares the original deadline</a></li>
      <li><a href="#fresh-run-example">December 9: replay a case after an unrelated run</a></li>
@@ -222,9 +223,15 @@
    <p>With a fixed 50/50 mix, A scores (90% + 40%) / 2 = 65% and B scores (100% + 50%) / 2 = 75%. The pooled rate fell because B handled more investigations. For a release decision, replay the same held-out cases and report the denominators: a perfect 10-case slice is weak evidence on its own.</p>
    <p><a href="#insight-2026-12-11-hold-the-case-mix-fixed">Back to the December 11 insight</a> · <a href="../daily-code-learnings/#2026-12-11-sql">See the SQL slice query</a></p>
   </section>
+  <section class="editorial-note" id="policy-version-example" aria-labelledby="policy-version-heading">
+   <h2 id="policy-version-heading">Worked example: same request, different approval rule</h2>
+   <p>A fictional refund agent sends the same $40 request in two replays. Rule v3 lets it proceed up to $50. Rule v4 requires approval above $25. The tool input did not change; the decision did.</p>
+   <p>Keep the evaluated rule version with the allow, deny, or approval result. In tests, assert the two expected decisions and check what happens when the receipt has no version. Mark that result unauditable rather than inferring the version from today’s settings.</p>
+   <p><a href="#insight-2026-12-12-record-the-rule-that-ran">Back to the December 12 insight</a> · <a href="../daily-code-learnings/#2026-12-12-java">See the Java receipt check</a></p>
+  </section>
   <footer class="editorial-note"><p><strong>A small editorial notebook.</strong> Short, dated notes about building AI systems. Original thoughts are labeled; public-source inspiration includes a direct source link. These are design perspectives, not claims that a feature has been built.</p><p>No account, tracking or uploads. This page does not read private conversations, connect to X or update itself. New entries appear when a site update is published.</p><a href="../#project=ideas">Back to IdeaVision ↗</a></footer>
  </main>
- <script src="insights.js?v=20261211"></script>
+ <script src="insights.js?v=20261212"></script>
  <script src="insights-app.js?v=20261124"></script>
 </body>
 </html>

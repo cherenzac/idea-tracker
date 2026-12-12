@@ -30,6 +30,14 @@
   </header>
   <section aria-label="Daily examples">
    <!-- NEW ENTRIES: insert one article below this marker; newest Pacific date first. -->
+   <article id="2026-12-12-java">
+    <div class="meta"><time datetime="2026-12-12">December 12, 2026</time><span class="language">Java</span></div>
+    <h2>Reject a receipt with no policy version</h2>
+    <pre><code class="language-java">var version = java.util.Objects.requireNonNull(
+    receipt.get("policyVersion"), "Missing policy version");</code></pre>
+    <p>Use this when you read a decision receipt into a map. If the version is missing or null, the check throws instead of filling in today’s version. Handle that error as missing evidence. A non-null value still needs validation against the versions your service knows about.</p>
+    <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Objects.html#requireNonNull(T,java.lang.String)">Java docs: <code>Objects.requireNonNull</code></a> · <a href="../daily-insights/#policy-version-example">See what happens when the rule changes</a>
+   </article>
    <article id="2026-12-11-sql">
     <div class="meta"><time datetime="2026-12-11">December 11, 2026</time><span class="language">SQL (SQLite)</span></div>
     <h2>Compare pass rates by task type</h2>
