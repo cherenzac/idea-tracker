@@ -5,7 +5,8 @@
   document.querySelectorAll(".concept").forEach(card => {
     const image = card.querySelector("img[data-gif]");
     const button = card.querySelector("button");
-    if (!image || !button) return;
+    const status = card.querySelector(".clip-status");
+    if (!image || !button || !status) return;
     // A slug maps to a local asset; never load a remote URL from markup.
     const slug = image.dataset.gif;
     if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return;
@@ -16,7 +17,7 @@
       // Play and Stop are different actions. The current label already names the action.
       button.textContent = "Play GIF";
     }
-    // Start with the same label and unloaded state used after Stop or an error.
+    // Start with the clip unloaded; the written steps are always available.
     stop();
     stops.push(stop);
     card.addEventListener("toggle", () => { if (!card.open) stop(); });
@@ -24,11 +25,16 @@
       const wasPlaying = !image.hidden;
       stopAll();
       if (wasPlaying) return;
-      image.src = clip;
+      status.textContent = "";
       image.hidden = false;
       button.textContent = "Stop GIF";
+      image.src = clip;
     });
-    image.addEventListener("error", stop);
+    image.addEventListener("error", () => {
+      if (image.hidden) return;
+      stop();
+      status.textContent = "The GIF couldn’t load. Try again or follow the written steps.";
+    });
     button.hidden = false;
   });
   window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", stopAll);
