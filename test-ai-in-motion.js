@@ -13,6 +13,7 @@ assert.doesNotMatch(html, /<button[^>]*aria-pressed/);
 const slugs = [...html.matchAll(/data-gif="([a-z0-9-]+)"/g)].map(([, slug]) => slug);
 assert.ok(slugs.length >= 3, "at least the three launch concepts");
 assert.equal(new Set(slugs).size, slugs.length);
+assert.equal([...html.matchAll(/class="clip-status" role="status"/g)].length, slugs.length, "each card has its own live status");
 assert.equal([...html.matchAll(/<details class="concept"/g)].length, slugs.length);
 for (const slug of slugs) {
   assert.ok(html.includes('id="' + slug + '"'));
@@ -25,7 +26,8 @@ const hooks = () => ({listeners: {}, addEventListener(k, fn) { this.listeners[k]
 const cards = slugs.map((gif) => {
   const image = Object.assign(hooks(), {hidden: true, dataset: {gif}, removeAttribute(key) { delete this[key]; }});
   const button = Object.assign(hooks(), {hidden: true, setAttribute(key, v) { this[key] = v; }});
-  return Object.assign(hooks(), {image, button, open: false, matches: () => true, querySelector: (sel) => sel.startsWith("img") ? image : button});
+  const status = {textContent: ""};
+  return Object.assign(hooks(), {image, button, status, open: false, matches: () => true, querySelector: (sel) => ({"img[data-gif]": image, button, ".clip-status": status})[sel]});
 });
 const mq = hooks();
 const window = Object.assign(hooks(), {matchMedia: () => mq, location: {hash: "#" + slugs[1]}});
@@ -33,6 +35,9 @@ const document = Object.assign(hooks(), {querySelectorAll: () => cards, getEleme
 vm.runInNewContext(read("ai-in-motion/motion.js"), {document, window});
 assert.ok(cards[1].open);
 assert.ok(cards.every(({image}) => image.hidden && !image.src), "no autoplay or unsolicited GIF request");
+assert.ok(cards.every(({status}) => !status.textContent));
+cards[1].image.fire("error");
+assert.equal(cards[1].status.textContent, "", "an inactive clip does not announce a failure");
 cards[1].button.fire("click");
 assert.equal(cards[1].image.src, "clips/" + slugs[1] + ".gif");
 assert.equal(cards[1].button.textContent, "Stop GIF");
@@ -52,7 +57,11 @@ cards[1].button.fire("click");
 cards[1].image.fire("error");
 assert.ok(cards[1].image.hidden && !cards[1].image.src);
 assert.equal(cards[1].button.textContent, "Play GIF", "asset error restores the Play action");
+assert.match(cards[1].status.textContent, /couldn’t load.*try again/i);
+assert.equal(cards[0].status.textContent, "", "the notice stays on the failed card");
 cards[1].button.fire("click");
+assert.equal(cards[1].status.textContent, "", "retry clears the old failure");
+assert.equal(cards[1].image.hidden, false);
 mq.fire("change");
 assert.ok(cards[1].image.hidden && !cards[1].image.src, "stop when motion preference changes");
 cards[1].button.fire("click");
