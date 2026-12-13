@@ -366,8 +366,8 @@
   {
    id: '2026-12-13-check-evidence-after-trimming',
    date: '2026-12-13',
-   title: 'Check the evidence after trimming',
-   summary: 'A search can find the right documents and still send the model an incomplete answer kit. Measure which required passages survive ranking and prompt trimming. If a return-policy exception drops out, fix the evidence path before changing the model.',
+   title: 'Test for a complete proof path',
+   summary: 'An answer can have more than one valid set of sources. Label each complete set, then check whether the prompt contains any one of them. A prompt with two useful fragments can still fail if neither set is complete. Check the answer separately.',
    topics: ['RAG', 'Agent harnesses'],
    kind: 'original'
   }

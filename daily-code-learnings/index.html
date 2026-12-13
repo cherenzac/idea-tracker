@@ -32,10 +32,10 @@
    <!-- NEW ENTRIES: insert one article below this marker; newest Pacific date first. -->
    <article id="2026-12-13-python">
     <div class="meta"><time datetime="2026-12-13">December 13, 2026</time><span class="language">Python</span></div>
-    <h2>Find which evidence was dropped</h2>
-    <pre><code class="language-python">missing = required_ids - set(prompt_ids)
-coverage = 1 - len(missing) / len(required_ids) if required_ids else None</code></pre>
-    <p>Pass in a set of required passage IDs and the IDs that made it into the final prompt. If the return window made it but the opened-item exception did not, this reports one missing passage and 50% coverage. No labels means no score. This checks what the model saw, not whether it used the evidence correctly.</p>
+    <h2>Check alternative evidence paths</h2>
+    <pre><code class="language-python">seen = set(prompt_ids)
+enough = any(path &lt;= seen for path in proof_paths) if proof_paths else None</code></pre>
+    <p>Each proof path is a non-empty set of passage IDs that can support the answer. A signed override might be enough on its own; a general policy might also need the delivery date. The check passes if any full path made it into the prompt. With no labels, it returns no score; it still does not grade the answer.</p>
     <a href="https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset">Python docs: set types</a> · <a href="../daily-insights/#retained-evidence-example">See the worked example</a>
    </article>
    <article id="2026-12-12-java">
