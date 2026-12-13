@@ -362,6 +362,14 @@
    summary: 'Put the policy version on every consequential tool decision. When an agent changes its behavior after a release, replay the same input against both rules before blaming the model. A receipt should record the version the decision service actually evaluated, not the version the caller expected.',
    topics: ['Agent governance', 'Agent harnesses'],
    kind: 'original'
+  },
+  {
+   id: '2026-12-13-check-evidence-after-trimming',
+   date: '2026-12-13',
+   title: 'Check the evidence after trimming',
+   summary: 'A search can find the right documents and still send the model an incomplete answer kit. Measure which required passages survive ranking and prompt trimming. If a return-policy exception drops out, fix the evidence path before changing the model.',
+   topics: ['RAG', 'Agent harnesses'],
+   kind: 'original'
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;

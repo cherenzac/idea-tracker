@@ -31,6 +31,7 @@
    <details class="worked-index">
     <summary>Jump to a worked example</summary>
     <ul>
+     <li><a href="#retained-evidence-example">December 13: the exception that fell out</a></li>
      <li><a href="#policy-version-example">December 12: same request, different approval rule</a></li>
      <li><a href="#case-mix-example">December 11: better on both tasks, worse overall</a></li>
      <li><a href="#deadline-budget-example">December 10: a retry shares the original deadline</a></li>
@@ -229,9 +230,15 @@
    <p>Keep the evaluated rule version with the allow, deny, or approval result. In tests, assert the two expected decisions and check what happens when the receipt has no version. Mark that result unauditable rather than inferring the version from today’s settings.</p>
    <p><a href="#insight-2026-12-12-record-the-rule-that-ran">Back to the December 12 insight</a> · <a href="../daily-code-learnings/#2026-12-12-java">See the Java receipt check</a></p>
   </section>
+  <section class="editorial-note" id="retained-evidence-example" aria-labelledby="retained-evidence-heading">
+   <h2 id="retained-evidence-heading">Worked example: the exception that fell out</h2>
+   <p>A fictional support agent needs two passages to answer a question: the return window and the exception for opened items. Search retrieves both. A shorter prompt keeps only the return window.</p>
+   <p>Search coverage was 2 of 2; coverage in the final prompt was 1 of 2. Grade the answer separately. Use stable passage IDs and label only the evidence the answer really needs, so duplicate copies cannot inflate the score.</p>
+   <p><a href="#insight-2026-12-13-check-evidence-after-trimming">Back to the December 13 insight</a> · <a href="../daily-code-learnings/#2026-12-13-python">See the Python check</a></p>
+  </section>
   <footer class="editorial-note"><p><strong>A small editorial notebook.</strong> Short, dated notes about building AI systems. Original thoughts are labeled; public-source inspiration includes a direct source link. These are design perspectives, not claims that a feature has been built.</p><p>No account, tracking or uploads. This page does not read private conversations, connect to X or update itself. New entries appear when a site update is published.</p><a href="../#project=ideas">Back to IdeaVision ↗</a></footer>
  </main>
- <script src="insights.js?v=20261212"></script>
+ <script src="insights.js?v=20261213"></script>
  <script src="insights-app.js?v=20261124"></script>
 </body>
 </html>
