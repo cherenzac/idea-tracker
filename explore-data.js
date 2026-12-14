@@ -792,5 +792,16 @@
     "sourceLabel": "Building resource: OpenAI Responses compaction guide",
     "sourceUrl": "https://developers.openai.com/api/docs/guides/compaction",
     "status": "Idea"
+  },
+  {
+    "id": "explore-73",
+    "title": "The Borrowed Answer",
+    "category": "AI & Agents",
+    "description": "Pretend a craft helper remembers old answers. Ask it for a paper boat using one sheet, then two sheets, then one again. Compare remembering by craft name alone with remembering by name and sheet count. Count correct reuses and answers borrowed from the wrong request. This is a paper test, not a live cache or AI tool.",
+    "difficulty": "Beginner",
+    "buildTime": "An evening",
+    "sourceLabel": "Building resource: Python on caching by function arguments",
+    "sourceUrl": "https://docs.python.org/3/library/functools.html#functools.lru_cache",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);
