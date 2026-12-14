@@ -31,6 +31,7 @@
    <details class="worked-index">
     <summary>Jump to a worked example</summary>
     <ul>
+     <li><a href="#unknown-outcomes-example">December 14: the two results you didn’t see</a></li>
      <li><a href="#retained-evidence-example">December 13: two ways to justify a refund</a></li>
      <li><a href="#policy-version-example">December 12: same request, different approval rule</a></li>
      <li><a href="#case-mix-example">December 11: better on both tasks, worse overall</a></li>
@@ -236,9 +237,15 @@
    <p>Check the alternatives as sets: {override} or {policy, delivery date}. The override alone passes. Policy and a tracking number fail if the delivery date is missing. This scores evidence sufficiency against labels; it does not check that a source is current or that the answer follows from it.</p>
    <p><a href="#insight-2026-12-13-check-evidence-after-trimming">Back to the December 13 insight</a> · <a href="../daily-code-learnings/#2026-12-13-python">See the Python check</a></p>
   </section>
+  <section class="editorial-note" id="unknown-outcomes-example" aria-labelledby="unknown-outcomes-heading">
+   <h2 id="unknown-outcomes-heading">Worked example: the two results you didn’t see</h2>
+   <p>In a fictional ten-case agent eval, seven cases pass, one fails, and two lose their result records. If both missing cases failed, the pass rate is 70%. If both passed, it’s 90%. The observed rate of 87.5% doesn’t tell you which happened.</p>
+   <p>These are best- and worst-case bounds, not a confidence interval. Report the two unknowns alongside the score. Check whether records go missing more often on hard cases, when the work takes longer, or after a tool error.</p>
+   <p><a href="#insight-2026-12-14-keep-unknown-outcomes-visible">Back to the December 14 insight</a> · <a href="../daily-code-learnings/#2026-12-14-cpp">See the C++ map lookup</a></p>
+  </section>
   <footer class="editorial-note"><p><strong>A small editorial notebook.</strong> Short, dated notes about building AI systems. Original thoughts are labeled; public-source inspiration includes a direct source link. These are design perspectives, not claims that a feature has been built.</p><p>No account, tracking or uploads. This page does not read private conversations, connect to X or update itself. New entries appear when a site update is published.</p><a href="../#project=ideas">Back to IdeaVision ↗</a></footer>
  </main>
- <script src="insights.js?v=20261213"></script>
+ <script src="insights.js?v=20261214"></script>
  <script src="insights-app.js?v=20261124"></script>
 </body>
 </html>

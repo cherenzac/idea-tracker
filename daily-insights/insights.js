@@ -370,6 +370,14 @@
    summary: 'An answer can have more than one valid set of sources. Label each complete set, then check whether the prompt contains any one of them. A prompt with two useful fragments can still fail if neither set is complete. Check the answer separately.',
    topics: ['RAG', 'Agent harnesses'],
    kind: 'original'
+  },
+  {
+   id: '2026-12-14-keep-unknown-outcomes-visible',
+   date: '2026-12-14',
+   title: 'Keep unknown outcomes visible',
+   summary: 'If an agent eval confirms seven passes and one failure but loses two results, 7/8 describes the observed runs. Across all ten planned cases, the pass rate could be 70% to 90%. Show the range and check where results go missing before calling a release better.',
+   topics: ['AI', 'Agent harnesses'],
+   kind: 'original'
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;

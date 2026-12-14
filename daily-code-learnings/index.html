@@ -30,6 +30,15 @@
   </header>
   <section aria-label="Daily examples">
    <!-- NEW ENTRIES: insert one article below this marker; newest Pacific date first. -->
+   <article id="2026-12-14-cpp">
+    <div class="meta"><time datetime="2026-12-14">December 14, 2026</time><span class="language">C++</span></div>
+    <h2>Tell a failed check from a missing result</h2>
+    <pre><code class="language-cpp">const auto it = results.find(case_id);
+if (it == results.end()) return "unknown";
+return it-&gt;second ? "pass" : "fail";</code></pre>
+    <p>Use this with a <code>std::unordered_map</code> that maps finished case IDs to pass/fail flags. If the case isn’t there, <code>find</code> returns the end iterator. Unlike <code>results[case_id]</code> on a writable map, this lookup won’t insert a missing case with a default <code>false</code>. It doesn’t tell you why the result is missing.</p>
+    <a href="https://timsong-cpp.github.io/cppwp/n4659/unord.req">C++17 working draft: unordered containers</a> · <a href="../daily-insights/#unknown-outcomes-example">See how missing results change the score</a>
+   </article>
    <article id="2026-12-13-python">
     <div class="meta"><time datetime="2026-12-13">December 13, 2026</time><span class="language">Python</span></div>
     <h2>Check alternative evidence paths</h2>

@@ -23,11 +23,11 @@ console.log('Daily Code Learnings navigation and archive format passed');
 const insightPage = fs.readFileSync('daily-insights/index.html', 'utf8');
 assert.match(insightPage, /<nav[^>]+aria-label="Related reading"><a href="\.\.\/daily-code-learnings\/">/);
 assert.match(page, /<nav[^>]+aria-label="Reading navigation">[\s\S]*?<a href="\.\.\/daily-insights\/">Daily Insights<\/a><\/nav>/);
-const cpp = cards.find(([,, card]) => card.includes('language-cpp'));
-assert.ok(cpp && cpp[1] === '2026-12-06', 'December 6 uses C++');
+const cpp = cards.find(([, date]) => date === '2026-12-06');
+assert.match(cpp?.[2] || '', /language-cpp/, 'December 6 uses C++');
 assert.match(cpp[2], /calls\.try_emplace\(call_id, Status::pending\)/);
-const swift = cards.find(([,, card]) => card.includes('language-swift'));
-assert.ok(swift && swift[1] === '2026-12-07', 'December 7 uses Swift');
+const swift = cards.find(([, date]) => date === '2026-12-07');
+assert.match(swift?.[2] || '', /language-swift/, 'December 7 uses Swift');
 assert.match(swift[2], /try Task\.checkCancellation\(\)\s+try await fetchNextChunk\(\)/);
 assert.match(insightPage, /href="#stop-timing-example"/);
 assert.match(insightPage, /id="stop-timing-example" aria-labelledby="stop-timing-heading"/);
@@ -84,3 +84,11 @@ assert.match(insightPage, /href="\.\.\/daily-code-learnings\/#2026-12-10-go"/);
 assert.deepEqual(require('./daily-insights/insights.js').filter(entry => entry.date === '2026-12-10').map(entry => entry.id),
   ['2026-12-10-retries-spend-the-same-clock']);
 console.log('December 10 timeout example, cross-links, and unique date passed');
+
+const missingResult = cards.find(([, date]) => date === '2026-12-14');
+assert.match(missingResult?.[2] || '', /results\.find\(case_id\)/);
+assert.match(missingResult[2], /href="\.\.\/daily-insights\/#unknown-outcomes-example"/);
+assert.match(insightPage, /id="unknown-outcomes-example" aria-labelledby="unknown-outcomes-heading"/);
+assert.match(insightPage, /href="\.\.\/daily-code-learnings\/#2026-12-14-cpp"/);
+assert.deepEqual(require('./daily-insights/insights.js').filter(entry => entry.date === '2026-12-14').map(entry => entry.id),
+  ['2026-12-14-keep-unknown-outcomes-visible']);
