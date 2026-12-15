@@ -32,6 +32,8 @@
     button.hidden = false;
   });
   window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", stopAll);
+  // Back/Forward can restore the page from memory, so leave it stopped.
+  window.addEventListener("pagehide", stopAll);
   document.addEventListener("visibilitychange", () => { if (document.hidden) stopAll(); });
   function openLinkedConcept() {
     const card = document.getElementById(window.location.hash.slice(1));

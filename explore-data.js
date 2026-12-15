@@ -803,5 +803,16 @@
     "sourceLabel": "Building resource: Python on caching by function arguments",
     "sourceUrl": "https://docs.python.org/3/library/functools.html#functools.lru_cache",
     "status": "Idea"
+  },
+  {
+    "id": "explore-74",
+    "title": "The Shadow Scorecard",
+    "category": "AI & Agents",
+    "description": "Make eight pretend library questions with answer keys. Let the original helper answer each reader. Give the new helper a copy of each question, but keep its replies off the reader's screen and prevent it from changing any records. Compare the two replies for each question. Count fixes, new mistakes, and missing replies separately. This is a paper exercise, not a deployed test.",
+    "difficulty": "Beginner",
+    "buildTime": "An evening",
+    "sourceLabel": "Building resource: AWS on shadow testing",
+    "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);

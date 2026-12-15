@@ -7,7 +7,7 @@
   <title>AI in Motion | IdeaVision</title>
   <link rel="stylesheet" href="../design.css?v=359c571d4feb">
  <link rel="stylesheet" href="motion.css?v=a599a9f47211">
-  <script defer src="motion.js"></script>
+  <script defer src="motion.js?v=20261214-shadow"></script>
 </head>
 <body>
 <main>
@@ -70,6 +70,19 @@
       </figure>
       <p class="limit"><strong>What it doesn’t solve.</strong> Compaction carries context forward. It can’t confirm an action. If the booking system can’t tell you what happened, leave the result unknown instead of trying again blindly.</p>
       <a class="source" href="https://developers.openai.com/api/docs/guides/compaction">Read the Responses API compaction guide ↗</a>
+    </div>
+  </details>
+  <details class="concept" id="shadow-testing" name="concept" style="--accent:#f4dc89" data-published="2026-12-14">
+    <summary><span class="num">05</span><span><strong>Shadow testing</strong><small>Give the new helper a copy, not the controls.</small></span></summary>
+    <div class="body">
+      <p class="story">A reader asks for the library’s closing time. The current helper answers. A new helper gets a copy of the question, but its reply goes to a review sheet, not to the reader. Compare both answers with the posted hours.</p>
+      <figure class="scene">
+        <ol class="steps" aria-label="Shadow testing in three steps"><li>The current helper answers</li><li>Copy the question</li><li>Review the new reply privately</li></ol>
+        <img data-gif="shadow-testing" alt="" width="720" height="360" hidden>
+        <figcaption><button type="button" hidden>Play GIF</button><span>Three frames · silent</span></figcaption>
+      </figure>
+      <p class="limit"><strong>What it doesn’t solve.</strong> This shows what the new helper would have said, not what readers would do with its answer. Keep the test copy away from tools that can make changes.</p>
+      <a class="source" href="https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html">Read about shadow tests ↗</a>
     </div>
   </details>
   </section>
