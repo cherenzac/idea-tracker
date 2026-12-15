@@ -30,6 +30,15 @@
   </header>
   <section aria-label="Daily examples">
    <!-- NEW ENTRIES: insert one article below this marker; newest Pacific date first. -->
+   <article id="2026-12-15-javascript">
+    <div class="meta"><time datetime="2026-12-15">December 15, 2026</time><span class="language">JavaScript</span></div>
+    <h2>Only pass a citation test if both halves work</h2>
+    <pre><code class="language-javascript">function passesPair([supported, unrelated]) {
+  return supported === true &amp;&amp; unrelated === false;
+}</code></pre>
+    <p>Run a judge twice on the same answer: first with a supporting citation, then with a related passage that doesn’t support it. Pass the two verdicts to this function in that order. It only passes the pair if the judge accepts the first and rejects the second. A missing verdict or the string <code>"false"</code> won’t pass. One pair checks one claim, not the whole judge.</p>
+    <a href="https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html#sec-strict-equality-operators">ECMAScript: strict equality</a> · <a href="../daily-insights/#insight-2026-12-15-swap-the-citation">See the citation test</a>
+   </article>
    <article id="2026-12-14-cpp">
     <div class="meta"><time datetime="2026-12-14">December 14, 2026</time><span class="language">C++</span></div>
     <h2>Tell a failed check from a missing result</h2>

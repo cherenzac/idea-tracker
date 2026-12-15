@@ -92,3 +92,16 @@ assert.match(insightPage, /id="unknown-outcomes-example" aria-labelledby="unknow
 assert.match(insightPage, /href="\.\.\/daily-code-learnings\/#2026-12-14-cpp"/);
 assert.deepEqual(require('./daily-insights/insights.js').filter(entry => entry.date === '2026-12-14').map(entry => entry.id),
   ['2026-12-14-keep-unknown-outcomes-visible']);
+
+const citationPair = cards.find(([, date]) => date === '2026-12-15');
+assert.ok(citationPair, 'December 15 lesson');
+const pairSource = citationPair[2].match(/<code class="language-javascript">([\s\S]+?)<\/code>/)[1].replaceAll('&amp;', '&');
+const passesPair = new Function(pairSource + '; return passesPair;')();
+assert.equal(passesPair([true, false]), true);
+for (const verdicts of [[true, true], [false, false], [false, true], [true], [], [true, 'false'], ['true', false]]) {
+  assert.equal(passesPair(verdicts), false);
+}
+assert.match(citationPair[2], /href="\.\.\/daily-insights\/#insight-2026-12-15-swap-the-citation"/);
+assert.deepEqual(require('./daily-insights/insights.js').filter(entry => entry.date === '2026-12-15').map(entry => entry.id),
+  ['2026-12-15-swap-the-citation']);
+console.log('December 15 published citation-pair snippet and archive link passed');

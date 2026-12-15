@@ -378,6 +378,14 @@
    summary: 'If an agent eval confirms seven passes and one failure but loses two results, 7/8 describes the observed runs. Across all ten planned cases, the pass rate could be 70% to 90%. Show the range and check where results go missing before calling a release better.',
    topics: ['AI', 'Agent harnesses'],
    kind: 'original'
+  },
+  {
+   id: '2026-12-15-swap-the-citation',
+   date: '2026-12-15',
+   title: 'Swap the citation, keep the answer',
+   summary: 'Keep a RAG answer fixed and swap its citation for a passage on the same topic that does not support the claim. For a 30-day return answer, try citing the shipping policy. A groundedness judge should pass the return policy and fail the shipping page. If both pass, it may be grading plausibility instead of support.',
+   topics: ['AI', 'RAG', 'Agent harnesses'],
+   kind: 'original'
   }
  ];
  if (typeof module !== 'undefined') module.exports = entries;
