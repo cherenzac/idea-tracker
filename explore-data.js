@@ -814,5 +814,16 @@
     "sourceLabel": "Building resource: AWS on shadow testing",
     "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html",
     "status": "Idea"
+  },
+  {
+    "id": "explore-75",
+    "title": "The Rounding Trap",
+    "category": "AI & Agents",
+    "description": "A pretend puzzle judge needs 80% to pass. Try scores of 79.4%, 79.6%, 80.0%, and 80.4%. First decide using the original scores. Then round each score to a whole percent before deciding. Count which verdicts change and keep the original scores next to them. This is a paper exercise, not an AI judge.",
+    "difficulty": "Beginner",
+    "buildTime": "An evening",
+    "sourceLabel": "Building resource: Python’s guide to decimal rounding",
+    "sourceUrl": "https://docs.python.org/3/library/decimal.html#rounding-modes",
+    "status": "Idea"
   }
 ];if(typeof module!=='undefined')module.exports=ideas;else root.IdeaVisionExplore=ideas;})(typeof window!=='undefined'?window:globalThis);
